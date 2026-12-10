@@ -1,0 +1,8 @@
+# Core pipeline (render.py, shorts.py, preflight.py)
+numpy>=2.0
+Pillow>=10.0
+
+# Optional: local AI music generation (musicgen.py)
+# torch
+# transformers
+# scipy

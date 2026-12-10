@@ -1,0 +1,19 @@
+# Assets and generated media stay local
+music/
+images/
+output/
+generated/
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Python
+.venv/
+__pycache__/
+*.pyc
