@@ -1,55 +1,28 @@
 # Long-form Ambient Music Automation
 
-Make calm, hours-long music videos for YouTube on your own computer.
+**Turn one picture into a calm music video that plays for hours.**
 
-You choose a title and add one picture. The scripts compose the music, loop it into a video of 2 to 8 hours,
-cut four vertical Shorts from it, and write an upload sheet with the title, description and tags.
-
-Everything runs locally and free: no accounts, no cloud, no AI music service.
+You pick a title and add a picture. Your computer composes the music, makes the long video, cuts four Shorts
+and writes the YouTube title, description and tags. It is free and runs on your own computer, with no accounts.
 
 ## How it works
 
 ```
- 1. PICK A TITLE          2. ADD A PICTURE           3. RUN ONE COMMAND
- ./compose.py 5           images/<same name>.png     ./generate.py moss_garden
-       │                  (or a short animation)            │
-       ▼                         │                          ▼
- an original song  ──────────────┴─────────▶   long video (2 to 8 hours)
- in music/                                     6-minute copyright test clip
-                                               4 vertical Shorts
-                                               upload sheet with a checklist
+ pick a title   ─▶  music is composed  ─▶  you add a picture  ─▶  one command makes the rest
 ```
 
-1. **Composing.** Python chooses the notes: chords, a melody, a second instrument, bowls and nature sounds.
-   FFmpeg then builds every sound from simple waves and noise. There are no samples or recordings, so there is
-   nothing borrowed in the music.
-2. **Looping.** The script listens for two moments in the song that sound alike and blends them together, so six
-   minutes of music can play for hours without an obvious restart.
-3. **Filming.** Your picture slowly zooms while specks of light drift past. If you give it a short animation
-   instead, its end is blended into its start so it loops smoothly.
-4. **Shorts and upload sheet.** Four Shorts are cut from the long video, each with its own opening line. The
-   upload sheet checks the files and tells you what is left to do.
+| Step | Who does it | What happens |
+|---|---|---|
+| 1. Pick a title | You | Choose one of 50 from the **[content sheet](TITLE_SHEET.md)** |
+| 2. Compose | Computer | Makes an original song of about 6 minutes. Every sound is built from scratch, with no samples |
+| 3. Add a picture | You | The content sheet has a ready-made picture prompt for each title |
+| 4. Make the video | Computer | Loops the song smoothly for 2 to 8 hours while your picture slowly moves |
+| 5. Make the extras | Computer | Cuts four Shorts and writes the upload text with a checklist |
 
-### About the frequencies
+## Set it up (once)
 
-Each title has a frequency, such as 174 Hz or 528 Hz. You hear it in three gentle ways, never as a constant hum:
-
-- the whole song is tuned to it
-- a crystal bowl rings that exact note each time the chords come home
-- a very quiet tone at that pitch rises and fades away every 30 seconds
-
-These frequencies are a tradition in sound baths and relaxation music. They are a theme, not a medical treatment.
-
-## What you need
-
-| | |
-|---|---|
-| Computer | 4 GB of free memory is comfortable, no graphics card needed. Tested on Linux with a 4-core, 7 GB laptop |
-| [Python](https://www.python.org/downloads/) | 3.10 or newer |
-| [FFmpeg](https://ffmpeg.org/download.html) | **7 or newer**, with `ffmpeg` and `ffprobe` on your PATH |
-| Disk space | about 0.8 GB for each hour of video |
-
-## Install
+You need [Python](https://www.python.org/downloads/) 3.10 or newer and [FFmpeg](https://ffmpeg.org/download.html)
+**7 or newer**. It was made and tested on Linux, not yet on Mac or Windows.
 
 ```bash
 git clone https://github.com/Aayush-13-cpu/longform-music-automation.git
@@ -60,92 +33,84 @@ pip install -r requirements.txt
 ./ready.py
 ```
 
-`./ready.py` tells you if anything is missing and how to fix it.
+The last line checks your computer. If something is missing, it tells you what to install.
+
+Each time you open a new terminal, go to this folder and run `source .venv/bin/activate` again.
 
 ## Make your first video
 
-**1. Pick a title.** [TITLE_SHEET.md](TITLE_SHEET.md) has 50, each with its story, music recipe, picture prompt
-and Shorts lines. Compose one by its number (about 4 minutes):
+Let's make title 6, *Quiet Mending*, a 2-hour video.
+
+**1. Compose the song** (about 4 minutes)
 
 ```bash
-./compose.py 5
+./compose.py 6
 ```
 
-**2. Listen.** The song is in `music/`. Happy with it? Carry on.
+It appears as `music/2hr-285hz-Quiet_Mending.flac`. Have a listen.
 
-**3. Add a picture.** Use the picture prompt from the title sheet in any image tool, or use your own picture. Save it
-in `images/` with **exactly the same name as the song**:
+**2. Add your picture**
+
+Make a folder called `images` and put your picture in it. Give it **the same name as the song**:
 
 ```
-music/3hr-285hz-Moss_Garden_Rain.flac
-images/3hr-285hz-Moss_Garden_Rain.png      ← a picture, or
-images/3hr-285hz-Moss_Garden_Rain.mp4      ← an animation of 5 to 10 seconds
+music/2hr-285hz-Quiet_Mending.flac
+images/2hr-285hz-Quiet_Mending.png
 ```
 
-**4. Run it.**
+A short animation (`.mp4`, 5 to 10 seconds) works too.
+
+**3. Make everything else** (about 10 minutes for each hour of video, then the Shorts)
 
 ```bash
-./generate.py moss_garden
+./generate.py quiet
 ```
 
-An hour of video takes roughly 10 minutes to render on a 4-core laptop. You can stop at any time: run the same
-command again and it continues where it left off.
+You can stop at any time. Run the same command again and it carries on.
 
-**5. Find your files.**
+**4. Collect your files**
 
-| What | Where |
+| You get | Where |
 |---|---|
-| Long video | `output/` |
-| Copyright test clip | `output/check/` |
-| Four Shorts | `output/shorts/<name>/` |
-| Upload sheet | `output/upload/<name>.md` |
+| The long video | `output/` |
+| Four Shorts | `output/shorts/` |
+| Title, description, tags and checklist | `output/upload/` |
+| A 6-minute clip for testing copyright | `output/check/` |
 
-Upload the test clip as **Private** first and wait for YouTube's checks to pass. Then follow the upload sheet.
+Upload the 6-minute clip to YouTube as **Private** first. If no copyright claim appears, upload the rest.
 
-## Use your own music
+## Use your own song
 
-Already have a song? Skip the composer. Put it in `music/` and name it like this:
+The file name tells the computer what to do:
 
 ```
-<hours>hr-<frequency>hz-<name>.mp3        for example   3hr-528hz-deep_sleep.mp3
+3hr-528hz-deep_sleep.mp3
+ │    │       └── any name you like
+ │    └────────── a soft tone to add (0hz = none)
+ └─────────────── how long the video should be
 ```
 
-That means 3 hours long with a soft 528 Hz tone that comes and goes. Use `0hz` for no tone. Add a picture with the
-same name and run `./generate.py deep_sleep`.
+Put the song in `music/`, a picture with the same name in `images/`, and run `./generate.py deep_sleep`.
 
-## Change the music
+## What does "528 Hz" mean?
 
-Open [titles.json](titles.json), edit a title, delete its old song from `music/` and compose it again.
+It is the note the music is tuned to. You hear it as a crystal bowl and a quiet tone that fades in and out, so it
+never hums all the time. These numbers come from sound-bath tradition. They are a theme, not a medical treatment,
+so please don't promise healing in your videos.
 
-| Setting | What it does | Choices |
-|---|---|---|
-| `hz`, `hours` | the frequency, and the length of the video | any |
-| `mode` | the mood of the scale | `major` `lydian` `mixolydian` (brighter), `dorian` `minor` (darker) |
-| `chords`, `chord_seconds` | the chord pattern, and how slowly it moves | scale steps such as `[1, 4, 1, 6]` |
-| `pad`, `voices` | the two soft background layers | `warm` `glass` `strings` `choir` `hollow` |
-| `lead`, `counter` | the melody, and the instrument that answers it | `piano` `harp` `guitar` `handpan` `kalimba` `celesta` `bell` `flute` `cello` `violin` `duduk` (the last four are for `lead` only) |
-| `bowls`, `drone`, `nature` | extra colour, or `none` | `himalayan` `crystal`, `tanpura`, `ocean` `rain` `wind` `stream` |
-| `brightness`, `space` | how dark or clear it sounds (Hz), and how large the room is (seconds) | about 1400 to 3400, 5 to 9 |
-
-Run `./compose.py --sheet` afterwards to update the title sheet.
-
-## If something goes wrong
+## Stuck?
 
 | You see | Do this |
 |---|---|
-| `Not ready: …` | Follow the fix in the message. |
-| `Waiting: only … MB of memory is free` | Close other programs. It continues by itself. |
-| `No song named like …` | Check the word you typed against the file names in `music/`. |
-| `no image with the same name` | The picture's name must match the song's name exactly. |
-| It stopped halfway | Run the same command again. Finished parts are kept. |
+| `Not ready` | Install what the message names |
+| `Waiting: only … MB of memory is free` | Close other programs, and it carries on by itself |
+| `no image with the same name` | Make the picture's name match the song's name exactly |
+| `No song named like …` | Check your spelling against the names in `music/` |
 
-## Before you publish
+## Good to know
 
-- Don't promise healing or medical results. YouTube limits such videos, and the upload sheet warns you about risky wording.
-- Don't upload the same music twice with a new picture. YouTube can stop a whole channel from earning for repetitive content.
-- Anyone can compose these same 50 titles, so change a few settings to make the music your own.
-- Original music can still be flagged by mistake, so always do the private copyright check first.
+- Keep about 0.8 GB of disk space free for each hour of video. You don't need a graphics card.
+- Anyone can make these same 50 songs. To make one your own, [change its instruments or chords](docs/TECHNICAL.md#make-a-title-your-own).
+- Don't upload the same song twice with a new picture. YouTube may stop paying channels that repeat themselves.
 
-## More detail
-
-[docs/TECHNICAL.md](docs/TECHNICAL.md) explains every script, setting and check, and how the seamless loop is found.
+Want every detail? Read the [technical guide](docs/TECHNICAL.md).

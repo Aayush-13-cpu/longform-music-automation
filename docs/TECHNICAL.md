@@ -217,6 +217,22 @@ From a title to finished videos:
 2. Make the picture or animation from the prompt in the title sheet and save it in `images/` under the same name.
 3. `./generate.py amber_dusk`
 
+#### Make a title your own
+
+Open [titles.json](../titles.json), edit a title, delete its old song from `music/` and compose it again.
+
+| Setting | What it does | Choices |
+|---|---|---|
+| `hz`, `hours` | the frequency, and the length of the video | any |
+| `mode` | the mood of the scale | `major` `lydian` `mixolydian` (brighter), `dorian` `minor` (darker) |
+| `chords`, `chord_seconds` | the chord pattern, and how slowly it moves | scale steps such as `[1, 4, 1, 6]` |
+| `pad`, `voices` | the two soft background layers | `warm` `glass` `strings` `choir` `hollow` |
+| `lead`, `counter` | the melody, and the instrument that answers it | `piano` `harp` `guitar` `handpan` `kalimba` `celesta` `bell` `flute` `cello` `violin` `duduk` (the last four are for `lead` only) |
+| `bowls`, `drone`, `nature` | extra colour, or `none` | `himalayan` `crystal`, `tanpura`, `ocean` `rain` `wind` `stream` |
+| `brightness`, `space` | how dark or clear it sounds (Hz), and how large the room is (seconds) | about 1400 to 3400, 5 to 9 |
+
+Run `./compose.py --sheet` afterwards to update the title sheet.
+
 ### `generate.py`: the whole batch
 
 ```bash
