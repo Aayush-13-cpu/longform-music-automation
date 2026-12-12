@@ -60,7 +60,7 @@ images/2hr-285hz-Quiet_Mending.png
 
 A short animation (`.mp4`, 5 to 10 seconds) works too.
 
-**3. Make everything else** (about 10 minutes for each hour of video, then the Shorts)
+**3. Make everything else** (about 35 minutes for this one, longer for longer videos)
 
 ```bash
 ./generate.py quiet
@@ -102,7 +102,8 @@ so please don't promise healing in your videos.
 
 | You see | Do this |
 |---|---|
-| `Not ready` | Install what the message names |
+| `Not ready:` and a list | Install what the list names |
+| `NOT READY … 0 fail … 5 to tick` | This is normal. Your files are done; open the upload sheet and tick its boxes |
 | `Waiting: only … MB of memory is free` | Close other programs, and it carries on by itself |
 | `no image with the same name` | Make the picture's name match the song's name exactly |
 | `No song named like …` | Check your spelling against the names in `music/` |
