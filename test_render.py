@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 import render as r
-from render import RATE, RAW, TONE_BELOW, build_loop, find_loop, parse, render
+from render import RATE, RAW, TONE_BELOW, TONE_SWELL, build_loop, find_loop, parse, render
 
 BAR = 2 * RATE
 
@@ -107,9 +107,13 @@ with tempfile.TemporaryDirectory() as tmp:
     sh("ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=100:d=8:r=48000", str(music))
     out = tmp / "tone.mp4"
     render(music, image, out, 0.005, 528)
-    pcm = decode(out)[2 * RATE:3 * RATE]
+    whole = decode(out)
+    peak = round(TONE_SWELL / 2 * RATE)
+    pcm = whole[peak - RATE:peak]  # the tone at its fullest
     relative = db(amplitude_at(pcm, 528), amplitude_at(pcm, 100))
     assert abs(relative + TONE_BELOW) < 2.5, f"tone is {relative:.1f} dB from the music"
+    pcm = whole[RATE // 4:RATE * 3 // 4]  # and almost gone: it must breathe, not hum
+    assert db(amplitude_at(pcm, 528), amplitude_at(pcm, 100)) < -TONE_BELOW - 25, "the tone does not fade away"
 
     # 0hz: same music, no tone.
     out = tmp / "none.mp4"

@@ -1,0 +1,2402 @@
+[
+ {
+  "number": 1,
+  "title": "Cradle of the Deep",
+  "hours": 8,
+  "hz": 174,
+  "mode": "major",
+  "chords": [
+   1,
+   4,
+   1,
+   6
+  ],
+  "chord_seconds": 16,
+  "pad": "warm",
+  "voices": "choir",
+  "lead": "piano",
+  "counter": "harp",
+  "bowls": "himalayan",
+  "drone": "none",
+  "nature": "ocean",
+  "brightness": 1400,
+  "space": 7,
+  "style": "Deep Sleep Music",
+  "story": "A sleeping cove far below the surface, where everything is slow and held. Low warm pads breathe in and out like a tide, a soft piano drops single notes into the dark, and deep Himalayan bowls ring through a distant swell.",
+  "best_for": [
+   "all-night sleep",
+   "winding down in a dark room",
+   "masking street noise"
+  ],
+  "image": "A still underwater cove at night, a single round smooth boulder resting on pale sand, faint moonbeams falling through deep indigo water, tiny drifting plankton like stars. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: light rays sway slowly, plankton drifts upward, sand barely stirs. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe like the tide is breathing you",
+   "question": [
+    "How deep is your quiet tonight?",
+    "One word is enough."
+   ],
+   "countdown": "Sink below the surface for 20 seconds",
+   "unwind": [
+    "The ocean floor is never in a hurry",
+    [
+     "Nothing to carry.",
+     "Nowhere to swim.",
+     "Just sink."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 2,
+  "title": "Earthbound Hush",
+  "hours": 3,
+  "hz": 174,
+  "mode": "dorian",
+  "chords": [
+   1,
+   4,
+   7,
+   4
+  ],
+  "chord_seconds": 14,
+  "pad": "hollow",
+  "voices": "warm",
+  "lead": "cello",
+  "counter": "guitar",
+  "bowls": "himalayan",
+  "drone": "none",
+  "nature": "wind",
+  "brightness": 1800,
+  "space": 6,
+  "style": "Grounding Music",
+  "story": "Bare feet on cool soil after a long day indoors. A hollow, woody pad and a slow cello move like wind over open ground, with bowls marking each change of light.",
+  "best_for": [
+   "grounding after work",
+   "evening stretching",
+   "journaling"
+  ],
+  "image": "A lone ancient oak on a wide grassy plain at dusk, thick roots gripping dark earth, low copper light on the horizon, long blue shadows, thin ground mist. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: grass bends in slow waves, mist slides past the roots, light fades gently. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Feel the ground, then breathe out",
+   "question": [
+    "Where do you feel most at home?",
+    "Tell me the place."
+   ],
+   "countdown": "Feet on the floor. Eyes closed. Listen.",
+   "unwind": [
+    "The earth is holding you right now",
+    [
+     "Let your legs go heavy.",
+     "Let your back soften.",
+     "You are held."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 3,
+  "title": "Roots Beneath Snow",
+  "hours": 4,
+  "hz": 174,
+  "mode": "minor",
+  "chords": [
+   1,
+   6,
+   3,
+   7
+  ],
+  "chord_seconds": 13,
+  "pad": "strings",
+  "voices": "choir",
+  "lead": "piano",
+  "counter": "celesta",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "wind",
+  "brightness": 2000,
+  "space": 6,
+  "style": "Winter Sleep Music",
+  "story": "Under the snow, the garden is only resting. String pads fall through winter chords while single piano notes land like flakes, and a low wind passes far above.",
+  "best_for": [
+   "cold nights",
+   "reading by a lamp",
+   "falling asleep slowly"
+  ],
+  "image": "A snow covered garden at blue hour with one bare tree, warm golden light glowing softly from beneath the snow around its roots, quiet falling flakes, deep slate sky. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: snowflakes drift straight down, the warm glow under the snow pulses slowly. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe slow, like falling snow",
+   "question": [
+    "Is it winter where you are?",
+    "Tell me your city."
+   ],
+   "countdown": "20 seconds of snowfall quiet",
+   "unwind": [
+    "Even gardens sleep all winter",
+    [
+     "Resting is not stopping.",
+     "Roots grow in the dark.",
+     "So do you."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 4,
+  "title": "Warm Stone Bath",
+  "hours": 2,
+  "hz": 174,
+  "mode": "mixolydian",
+  "chords": [
+   1,
+   7,
+   4,
+   1
+  ],
+  "chord_seconds": 15,
+  "pad": "choir",
+  "voices": "warm",
+  "lead": "duduk",
+  "counter": "handpan",
+  "bowls": "himalayan",
+  "drone": "tanpura",
+  "nature": "stream",
+  "brightness": 1700,
+  "space": 7,
+  "style": "Spa & Massage Music",
+  "story": "Heat rising from smooth stones, water moving somewhere close. A low duduk sings over a choir-like pad and a rolling tanpura drone, while soft handpan notes fall like drops beside a warm stream.",
+  "best_for": [
+   "home spa evenings",
+   "massage",
+   "a long bath"
+  ],
+  "image": "A candlelit stone bath built into a dark slate room, steam curling above still turquoise water, smooth stacked stones on the edge, amber light on wet rock. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: steam rises and curls, candle flames flicker softly, water ripples faintly. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in the steam, breathe out the week",
+   "question": [
+    "Bath or shower at the end of a long day?",
+    "Settle it below."
+   ],
+   "countdown": "Pretend the water is warm. 20 seconds.",
+   "unwind": [
+    "Your shoulders have been up all day",
+    [
+     "Let them drop.",
+     "A little lower.",
+     "There it is."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 5,
+  "title": "Moss Garden Rain",
+  "hours": 3,
+  "hz": 285,
+  "mode": "major",
+  "chords": [
+   1,
+   5,
+   6,
+   4
+  ],
+  "chord_seconds": 13,
+  "pad": "warm",
+  "voices": "choir",
+  "lead": "harp",
+  "counter": "piano",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "rain",
+  "brightness": 2600,
+  "space": 5,
+  "style": "Rain & Harp Music",
+  "story": "Rain finds a garden that nobody else visits. A soft harp steps between crystal bowls and warm pads, close enough to hear and gentle enough to forget.",
+  "best_for": [
+   "rainy afternoons",
+   "quiet study",
+   "an afternoon nap"
+  ],
+  "image": "A hidden Japanese moss garden in soft rain, a single stone lantern glowing warm at the centre, vivid emerald moss, wet stepping stones, misty cedar trunks behind. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: rain falls in fine lines, drops ripple in a small puddle, lantern light flickers. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Four breaths in a garden made of rain",
+   "question": [
+    "Rain on leaves or rain on a roof?",
+    "Pick one below."
+   ],
+   "countdown": "Close your eyes. Let it rain.",
+   "unwind": [
+    "This garden has been waiting for you",
+    [
+     "The gate is open.",
+     "The moss is soft.",
+     "Stay a while."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 6,
+  "title": "Quiet Mending",
+  "hours": 2,
+  "hz": 285,
+  "mode": "lydian",
+  "chords": [
+   1,
+   2,
+   1,
+   6
+  ],
+  "chord_seconds": 14,
+  "pad": "glass",
+  "voices": "strings",
+  "lead": "flute",
+  "counter": "celesta",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2800,
+  "space": 7,
+  "style": "Restorative Music",
+  "story": "Gold thread drawn through a broken cup, one patient stitch at a time. Glassy pads brighten and settle in the open lydian mode while a breathy flute traces the repaired line.",
+  "best_for": [
+   "slow mornings",
+   "creative rest",
+   "gentle stretching"
+  ],
+  "image": "A dark ceramic bowl repaired with glowing gold seams in the kintsugi style, resting on weathered wood, soft side light, deep charcoal background, dust in the light. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: light travels slowly along the gold seams, dust floats in the beam. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe along the golden line",
+   "question": [
+    "What are you slowly putting back together?",
+    "You can be vague."
+   ],
+   "countdown": "Hands still. Eyes closed. 20 seconds.",
+   "unwind": [
+    "The cracks are where the gold goes",
+    [
+     "No rush.",
+     "One seam at a time.",
+     "Still whole."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 7,
+  "title": "Amber Dusk",
+  "hours": 3,
+  "hz": 285,
+  "mode": "dorian",
+  "chords": [
+   1,
+   3,
+   4,
+   1
+  ],
+  "chord_seconds": 12,
+  "pad": "strings",
+  "voices": "choir",
+  "lead": "cello",
+  "counter": "piano",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2200,
+  "space": 5,
+  "style": "Evening Calm Music",
+  "story": "The last warm colour on the wall before evening takes over. Strings and cello lean into dorian chords, close and unadorned, like a room with one lamp on.",
+  "best_for": [
+   "dinner cleanup",
+   "evening reading",
+   "the hour before bed"
+  ],
+  "image": "An empty armchair beside a tall window at dusk, deep amber light pooling on a wooden floor, sheer curtain glowing, dark room edges, quiet and lived in. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: curtain breathes in a light breeze, amber light slowly dims and returns. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Let the day dim while you breathe",
+   "question": [
+    "What was the best minute of your day?",
+    "Small ones count."
+   ],
+   "countdown": "Watch the light go. Then close your eyes.",
+   "unwind": [
+    "The day is allowed to end now",
+    [
+     "Lights low.",
+     "Voices low.",
+     "Thoughts low."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 8,
+  "title": "Slow River Home",
+  "hours": 4,
+  "hz": 285,
+  "mode": "mixolydian",
+  "chords": [
+   1,
+   4,
+   7,
+   1
+  ],
+  "chord_seconds": 14,
+  "pad": "warm",
+  "voices": "strings",
+  "lead": "kalimba",
+  "counter": "guitar",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "stream",
+  "brightness": 2600,
+  "space": 5,
+  "style": "River Meditation Music",
+  "story": "A boat with no engine, finding its own way back. Warm pads drift over the sound of a stream while a soft kalimba taps out a tune you seem to remember.",
+  "best_for": [
+   "long study sessions",
+   "a slow commute",
+   "weekend mornings"
+  ],
+  "image": "A small empty wooden boat drifting on a wide calm river at sunrise, peach and teal reflections, reeds on both banks, one distant cottage with a lit window. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: water slides past the boat, reeds sway, reflections shimmer gently. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe at the speed of the river",
+   "question": [
+    "What does home sound like to you?",
+    "A voice, a kettle, anything."
+   ],
+   "countdown": "Let the current have 20 seconds",
+   "unwind": [
+    "You do not have to row tonight",
+    [
+     "Put the oars down.",
+     "The river knows.",
+     "You are going home."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 9,
+  "title": "Unfastened",
+  "hours": 3,
+  "hz": 396,
+  "mode": "minor",
+  "chords": [
+   1,
+   4,
+   6,
+   5
+  ],
+  "chord_seconds": 14,
+  "pad": "hollow",
+  "voices": "choir",
+  "lead": "piano",
+  "counter": "handpan",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2200,
+  "space": 7,
+  "style": "Letting Go Music",
+  "story": "The quiet click of a knot coming undone. Hollow pads leave wide spaces in a minor key, and a felt-soft piano fills only some of them.",
+  "best_for": [
+   "after a hard conversation",
+   "late night thinking",
+   "letting the day go"
+  ],
+  "image": "A long silk ribbon coming loose from a bare branch and floating into open night air, deep plum sky, silver rim light, soft stars far behind. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: ribbon ripples slowly in the air, stars twinkle faintly. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Loosen something with every exhale",
+   "question": [
+    "What can you stop holding tonight?",
+    "Leave it in the comments."
+   ],
+   "countdown": "Open your hands. Close your eyes.",
+   "unwind": [
+    "You can put it down for one night",
+    [
+     "It will keep.",
+     "Your hands are free.",
+     "Breathe."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 10,
+  "title": "Temple Before Dawn",
+  "hours": 2,
+  "hz": 396,
+  "mode": "dorian",
+  "chords": [
+   1,
+   7,
+   1,
+   4
+  ],
+  "chord_seconds": 16,
+  "pad": "choir",
+  "voices": "hollow",
+  "lead": "flute",
+  "counter": "harp",
+  "bowls": "himalayan",
+  "drone": "tanpura",
+  "nature": "none",
+  "brightness": 2400,
+  "space": 8,
+  "style": "Temple Meditation Music",
+  "story": "The hour when the lamps are lit and nobody has spoken yet. Choir pads and a tanpura drone fill the hall, a bansuri-like flute answers, and bowls mark the dark between.",
+  "best_for": [
+   "early meditation",
+   "yoga nidra",
+   "quiet prayer"
+  ],
+  "image": "An ancient stone temple corridor before dawn, rows of small oil lamps leading to a glowing doorway, deep blue air, warm gold reflections on polished stone. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: lamp flames waver, thin incense smoke rises straight then curls. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe before the world wakes up",
+   "question": [
+    "Are you up early or up late?",
+    "Both are welcome here."
+   ],
+   "countdown": "One lamp. One breath. 20 seconds.",
+   "unwind": [
+    "Nobody has spoken yet today",
+    [
+     "Keep the silence.",
+     "Let it fill the room.",
+     "Let it stay."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 11,
+  "title": "Laying Down the Weight",
+  "hours": 3,
+  "hz": 396,
+  "mode": "major",
+  "chords": [
+   4,
+   1,
+   5,
+   6
+  ],
+  "chord_seconds": 13,
+  "pad": "strings",
+  "voices": "choir",
+  "lead": "violin",
+  "counter": "piano",
+  "bowls": "himalayan",
+  "drone": "none",
+  "nature": "ocean",
+  "brightness": 1900,
+  "space": 6,
+  "style": "Release & Rest Music",
+  "story": "Setting a heavy bag on the shore and watching the tide come up to it. A quiet violin begins away from home and finds its way back over strings and piano, with deep bowls and a low, steady ocean.",
+  "best_for": [
+   "Friday evenings",
+   "stretching",
+   "lying on the floor doing nothing"
+  ],
+  "image": "An old leather suitcase resting alone on a wide empty beach at sunset, calm waves reaching toward it, rose and slate sky, long reflection on wet sand. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: waves slide in and out, clouds drift slowly, reflection shimmers. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe out something heavy",
+   "question": [
+    "What felt heavy this week?",
+    "Set it down right here."
+   ],
+   "countdown": "Drop the bags. 20 seconds.",
+   "unwind": [
+    "You carried enough today",
+    [
+     "Set it on the sand.",
+     "Step back.",
+     "Watch the tide."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 12,
+  "title": "Lanterns on Still Water",
+  "hours": 3,
+  "hz": 396,
+  "mode": "lydian",
+  "chords": [
+   1,
+   5,
+   2,
+   1
+  ],
+  "chord_seconds": 14,
+  "pad": "glass",
+  "voices": "choir",
+  "lead": "harp",
+  "counter": "celesta",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "stream",
+  "brightness": 3000,
+  "space": 7,
+  "style": "Peaceful Night Music",
+  "story": "Each lantern carries one wish and no hurry. Glass pads and harp float above crystal bowls in a bright lydian key, with water moving quietly beneath.",
+  "best_for": [
+   "date night at home",
+   "winding down",
+   "a calm evening bath"
+  ],
+  "image": "Dozens of glowing paper lanterns floating on a perfectly still lake at night, one large lantern in the centre foreground, navy mountains, warm gold reflections. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: lanterns drift almost imperceptibly, reflections tremble, flames flicker. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Send one worry off with each breath",
+   "question": [
+    "If you lit a lantern, what is it for?",
+    "Make the wish below."
+   ],
+   "countdown": "Watch the light, then close your eyes",
+   "unwind": [
+    "Write it on paper. Let it float.",
+    [
+     "The water takes it.",
+     "The light stays.",
+     "So do you."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 13,
+  "title": "The Long Exhale",
+  "hours": 2,
+  "hz": 396,
+  "mode": "mixolydian",
+  "chords": [
+   1,
+   5,
+   7,
+   4
+  ],
+  "chord_seconds": 15,
+  "pad": "warm",
+  "voices": "glass",
+  "lead": "flute",
+  "counter": "handpan",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "wind",
+  "brightness": 1800,
+  "space": 8,
+  "style": "Breathwork Music",
+  "story": "One breath, stretched until it becomes a landscape. Warm pads swell and empty with you, a breathy flute follows each exhale, and handpan and crystal bowls mark the turn.",
+  "best_for": [
+   "breathing practice",
+   "between meetings",
+   "lying awake"
+  ],
+  "image": "A vast misty valley at first light seen from a cliff edge, layers of pale blue hills fading away, one slow river of fog flowing through the centre. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: fog flows slowly through the valley like a breath in and out. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Make this exhale the longest one today",
+   "question": [
+    "How slow can your exhale go?",
+    "Count it and tell me."
+   ],
+   "countdown": "Breathe out. Keep going. Eyes closed.",
+   "unwind": [
+    "You have been holding your breath",
+    [
+     "Let it go.",
+     "All of it.",
+     "Now wait."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 14,
+  "title": "After the Storm",
+  "hours": 3,
+  "hz": 417,
+  "mode": "minor",
+  "chords": [
+   6,
+   7,
+   1,
+   1
+  ],
+  "chord_seconds": 13,
+  "pad": "strings",
+  "voices": "hollow",
+  "lead": "piano",
+  "counter": "guitar",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "rain",
+  "brightness": 2300,
+  "space": 6,
+  "style": "Rain & Piano Music",
+  "story": "The thunder has moved on and the gutters are still singing. Strings and piano settle into low minor chords while the last rain falls on everything washed clean.",
+  "best_for": [
+   "after an argument",
+   "Sunday evenings",
+   "sleep on rainy nights"
+  ],
+  "image": "A quiet street of old houses just after a storm, wet cobblestones reflecting one warm window, violet clouds parting to pale light, dripping eaves. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: last raindrops fall from the eaves, puddles ripple, clouds part slowly. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "The storm is over. Breathe.",
+   "question": [
+    "What storm did you get through this year?",
+    "I am glad you are here."
+   ],
+   "countdown": "Listen to the last of the rain",
+   "unwind": [
+    "It was loud. Now it is quiet.",
+    [
+     "The street is clean.",
+     "The air is cool.",
+     "You made it."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 15,
+  "title": "Turning Leaves",
+  "hours": 2,
+  "hz": 417,
+  "mode": "dorian",
+  "chords": [
+   1,
+   4,
+   3,
+   7
+  ],
+  "chord_seconds": 12,
+  "pad": "warm",
+  "voices": "strings",
+  "lead": "kalimba",
+  "counter": "harp",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "wind",
+  "brightness": 2700,
+  "space": 5,
+  "style": "Autumn Calm Music",
+  "story": "A path that changes colour while you walk it. Kalimba and warm pads circle through dorian chords with crystal bowls, as a dry autumn wind moves the branches.",
+  "best_for": [
+   "autumn walks",
+   "journaling",
+   "slow weekend cooking"
+  ],
+  "image": "A forest path covered in copper and crimson leaves, one golden maple arching over the centre, soft fog between trunks, late afternoon light. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: single leaves spiral down, fog drifts between the trunks. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe out like a tree letting go",
+   "question": [
+    "What is changing in your life right now?",
+    "Good or hard, tell me."
+   ],
+   "countdown": "One falling leaf. 20 seconds.",
+   "unwind": [
+    "Trees never hold on to October",
+    [
+     "Loosen your grip.",
+     "Let one leaf fall.",
+     "Then another."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 16,
+  "title": "New Moon Threshold",
+  "hours": 3,
+  "hz": 417,
+  "mode": "lydian",
+  "chords": [
+   1,
+   7,
+   2,
+   5
+  ],
+  "chord_seconds": 15,
+  "pad": "choir",
+  "voices": "hollow",
+  "lead": "duduk",
+  "counter": "bell",
+  "bowls": "himalayan",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2000,
+  "space": 8,
+  "style": "New Moon Meditation",
+  "story": "A dark sky that is not empty, only beginning. A hushed duduk calls across choir pads that turn through unexpected lydian chords, with distant bells and bowls low in the body.",
+  "best_for": [
+   "new moon rituals",
+   "setting intentions",
+   "candlelit meditation"
+  ],
+  "image": "A thin silver crescent moon above a circular stone doorway standing alone on a dark hilltop, indigo sky, faint stars, soft glow inside the arch. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: stars shimmer, thin cloud passes the moon, glow in the arch breathes. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in the dark before the light",
+   "question": [
+    "What are you beginning this month?",
+    "Say it out loud, then here."
+   ],
+   "countdown": "Step through. Eyes closed. 20 seconds.",
+   "unwind": [
+    "Every moon starts out invisible",
+    [
+     "Begin small.",
+     "Begin quiet.",
+     "Begin here."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 17,
+  "title": "Clear Water Mind",
+  "hours": 2,
+  "hz": 417,
+  "mode": "major",
+  "chords": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "chord_seconds": 13,
+  "pad": "glass",
+  "voices": "warm",
+  "lead": "bell",
+  "counter": "harp",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "stream",
+  "brightness": 3200,
+  "space": 6,
+  "style": "Clear Mind Music",
+  "story": "A thought settles to the bottom and the water goes clear. Glassy pads and slow bell tones rise through major chords, with crystal bowls and a light stream.",
+  "best_for": [
+   "clearing your head",
+   "planning the day",
+   "light reading"
+  ],
+  "image": "Crystal clear alpine spring seen from the waterline, smooth coloured pebbles visible below, a single white flower floating at the centre, fresh morning light. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: clear water ripples over pebbles, the white flower turns slowly. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Let the water settle as you breathe",
+   "question": [
+    "What is taking up space in your head?",
+    "Pour it out below."
+   ],
+   "countdown": "Stop stirring. 20 seconds.",
+   "unwind": [
+    "Muddy water clears when left alone",
+    [
+     "Stop stirring.",
+     "Wait.",
+     "Look how clear."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 18,
+  "title": "Velvet Night",
+  "hours": 8,
+  "hz": 432,
+  "mode": "minor",
+  "chords": [
+   1,
+   6,
+   4,
+   1
+  ],
+  "chord_seconds": 16,
+  "pad": "warm",
+  "voices": "strings",
+  "lead": "piano",
+  "counter": "harp",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 1700,
+  "space": 6,
+  "style": "Deep Sleep Piano",
+  "story": "Curtains closed, phone face down, the whole house asleep. Deep warm pads and a soft piano stay low and slow for eight hours in 432 Hz tuning.",
+  "best_for": [
+   "sleeping through the night",
+   "late feeds with a baby",
+   "a quiet guest room"
+  ],
+  "image": "A grand piano in a dark room with one candle on it, heavy midnight blue velvet curtains, faint moonlight edge on the keys, deep shadow all around. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: candle flame sways gently, moonlight shifts slowly on the velvet. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "One slow breath for every closed curtain",
+   "question": [
+    "What time did you get into bed tonight?",
+    "Honest answers only."
+   ],
+   "countdown": "Phone down after this. 20 seconds.",
+   "unwind": [
+    "The whole house is asleep but you",
+    [
+     "Pull the blanket up.",
+     "Turn the phone over.",
+     "Join them."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 19,
+  "title": "Harmony of the Valley",
+  "hours": 3,
+  "hz": 432,
+  "mode": "major",
+  "chords": [
+   1,
+   4,
+   6,
+   5
+  ],
+  "chord_seconds": 13,
+  "pad": "strings",
+  "voices": "warm",
+  "lead": "flute",
+  "counter": "guitar",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "wind",
+  "brightness": 2600,
+  "space": 6,
+  "style": "Nature Flute Music",
+  "story": "A shepherd's tune carried from one hillside to the next. Flute and strings trade long phrases over major chords while mountain air moves through the grass.",
+  "best_for": [
+   "nature lovers",
+   "working from home",
+   "weekend mornings"
+  ],
+  "image": "A wide green mountain valley in early morning, one winding path leading to a tiny stone hut at the centre, wildflowers in front, soft golden haze. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: grass and flowers sway, cloud shadows glide over the hills. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in a whole valley",
+   "question": [
+    "Mountains or sea, if you left right now?",
+    "Pack light."
+   ],
+   "countdown": "You are on the hillside now. Listen.",
+   "unwind": [
+    "Somewhere a valley is this quiet",
+    [
+     "Wide sky.",
+     "Slow grass.",
+     "No one calling."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 20,
+  "title": "Golden Hour Stillness",
+  "hours": 2,
+  "hz": 432,
+  "mode": "mixolydian",
+  "chords": [
+   1,
+   4,
+   1,
+   7
+  ],
+  "chord_seconds": 14,
+  "pad": "choir",
+  "voices": "strings",
+  "lead": "harp",
+  "counter": "kalimba",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2800,
+  "space": 7,
+  "style": "Golden Hour Calm",
+  "story": "The few minutes when even ordinary things glow. Choir pads and harp hang in warm mixolydian light with crystal bowls, as if the sun had stopped to look.",
+  "best_for": [
+   "golden hour",
+   "end of the workday",
+   "quiet dinners"
+  ],
+  "image": "A single glass vase of wheat stalks on a windowsill in deep golden hour light, long soft shadows, warm haze, blurred fields beyond the window. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: wheat stalks move slightly, golden dust floats, light slowly warms. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in gold, breathe out grey",
+   "question": [
+    "What looked beautiful today?",
+    "Even for a second."
+   ],
+   "countdown": "Hold the light for 20 seconds",
+   "unwind": [
+    "Right now somewhere it is golden hour",
+    [
+     "Face the light.",
+     "Let it land.",
+     "Keep it."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 21,
+  "title": "Sleeping Forest",
+  "hours": 8,
+  "hz": 432,
+  "mode": "dorian",
+  "chords": [
+   4,
+   1,
+   4,
+   7
+  ],
+  "chord_seconds": 16,
+  "pad": "hollow",
+  "voices": "choir",
+  "lead": "flute",
+  "counter": "kalimba",
+  "bowls": "himalayan",
+  "drone": "none",
+  "nature": "wind",
+  "brightness": 1500,
+  "space": 7,
+  "style": "Forest Sleep Music",
+  "story": "Every animal has gone in and the trees keep watch. A far-off flute answers the hollow pads, a few kalimba notes drip from the branches, and deep bowls move under a low wind for eight hours.",
+  "best_for": [
+   "deep overnight sleep",
+   "camping at home",
+   "calming a busy mind at bedtime"
+  ],
+  "image": "A dense pine forest at midnight, one moonlit clearing at the centre with soft ferns, silver mist, deep green and black, a few fireflies. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: fireflies glow and fade, mist creeps through the clearing. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe with the sleeping trees",
+   "question": [
+    "What sound sends you to sleep?",
+    "Wind, rain, a fan?"
+   ],
+   "countdown": "The forest is asleep. Your turn.",
+   "unwind": [
+    "Nothing in this forest needs you",
+    [
+     "The owls are quiet.",
+     "The path is dark.",
+     "Sleep here."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 22,
+  "title": "Tea House in the Rain",
+  "hours": 3,
+  "hz": 432,
+  "mode": "minor",
+  "chords": [
+   1,
+   3,
+   7,
+   4
+  ],
+  "chord_seconds": 12,
+  "pad": "glass",
+  "voices": "warm",
+  "lead": "kalimba",
+  "counter": "piano",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "rain",
+  "brightness": 2600,
+  "space": 5,
+  "style": "Cozy Rain Music",
+  "story": "A pot of tea, a fogged window and nowhere to be. Kalimba and glass pads play cosy minor chords as steady rain falls on the roof.",
+  "best_for": [
+   "reading",
+   "slow mornings",
+   "studying on grey days"
+  ],
+  "image": "A cosy wooden tea house interior, a steaming clay teapot on a low table by a round window, rain running down the glass, green garden beyond, lamplight. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: steam rises from the teapot, raindrops slide down the window. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in the steam of a hot cup",
+   "question": [
+    "Tea, coffee or hot chocolate right now?",
+    "I will pour."
+   ],
+   "countdown": "Hold a warm cup in your mind",
+   "unwind": [
+    "It is raining and you have nowhere to be",
+    [
+     "Pour the tea.",
+     "Sit down.",
+     "Stay."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 23,
+  "title": "Moonlit Shore",
+  "hours": 4,
+  "hz": 432,
+  "mode": "lydian",
+  "chords": [
+   1,
+   2,
+   6,
+   1
+  ],
+  "chord_seconds": 15,
+  "pad": "warm",
+  "voices": "choir",
+  "lead": "bell",
+  "counter": "harp",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "ocean",
+  "brightness": 2100,
+  "space": 7,
+  "style": "Ocean Sleep Music",
+  "story": "The moon pulls the water, and the water pulls you along. Warm pads and far-off bell tones float above long ocean swells in an open lydian key.",
+  "best_for": [
+   "falling asleep",
+   "a quiet hotel room",
+   "missing the sea"
+  ],
+  "image": "A full moon over a calm dark sea with a bright silver path leading straight to the shore, smooth wet sand, deep navy sky, gentle foam line. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: waves roll in softly, the moon path glitters, thin clouds pass. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Inhale as it comes, exhale as it goes",
+   "question": [
+    "When did you last hear the sea?",
+    "Take me there."
+   ],
+   "countdown": "Follow the moon path. Eyes closed.",
+   "unwind": [
+    "The moon is doing all the work tonight",
+    [
+     "Let the water move.",
+     "You stay still.",
+     "Drift."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 24,
+  "title": "Om of the Mountain",
+  "hours": 2,
+  "hz": 432,
+  "mode": "mixolydian",
+  "chords": [
+   1,
+   1,
+   7,
+   4
+  ],
+  "chord_seconds": 16,
+  "pad": "choir",
+  "voices": "hollow",
+  "lead": "duduk",
+  "counter": "handpan",
+  "bowls": "himalayan",
+  "drone": "tanpura",
+  "nature": "wind",
+  "brightness": 1900,
+  "space": 8,
+  "style": "Om Meditation Music",
+  "story": "One note, held by a mountain. A duduk leans on the home chord longer than you expect, with tanpura, soft handpan and great bowls in the thin high wind around it.",
+  "best_for": [
+   "mantra practice",
+   "seated meditation",
+   "yoga"
+  ],
+  "image": "A solitary snow peak at sunrise above a sea of clouds, a small line of prayer flags in the foreground centre, saffron and violet sky. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: clouds flow below the peak, prayer flags flutter slowly. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Hum softly on the next exhale",
+   "question": [
+    "Have you ever hummed and felt it?",
+    "Try once, then tell me."
+   ],
+   "countdown": "One long hum. 20 seconds.",
+   "unwind": [
+    "The mountain has not moved all day",
+    [
+     "Sit like stone.",
+     "Breathe like cloud.",
+     "Stay."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 25,
+  "title": "Paper Boats",
+  "hours": 3,
+  "hz": 432,
+  "mode": "major",
+  "chords": [
+   6,
+   4,
+   1,
+   5
+  ],
+  "chord_seconds": 12,
+  "pad": "warm",
+  "voices": "glass",
+  "lead": "harp",
+  "counter": "kalimba",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "stream",
+  "brightness": 2900,
+  "space": 5,
+  "style": "Gentle Harp Music",
+  "story": "Folding something small and trusting it to the water. A light harp and warm pads sail over a little stream through hopeful major chords.",
+  "best_for": [
+   "playtime with kids",
+   "craft afternoons",
+   "gentle focus"
+  ],
+  "image": "A single white paper boat floating down a narrow sunlit forest stream, soft green reflections, smooth stones, warm spring light, shallow depth of field. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: the paper boat bobs gently in place, water sparkles and flows past. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe out and push the boat along",
+   "question": [
+    "What did you love making as a child?",
+    "Mine was paper boats."
+   ],
+   "countdown": "Let the little boat go. Eyes closed.",
+   "unwind": [
+    "You used to find joy in paper boats",
+    [
+     "Fold one.",
+     "Set it down.",
+     "Watch it go."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 26,
+  "title": "Heart of Light",
+  "hours": 3,
+  "hz": 528,
+  "mode": "major",
+  "chords": [
+   1,
+   6,
+   4,
+   5
+  ],
+  "chord_seconds": 14,
+  "pad": "choir",
+  "voices": "strings",
+  "lead": "flute",
+  "counter": "harp",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2900,
+  "space": 7,
+  "style": "Love Frequency Music",
+  "story": "A small steady light that stays on for everyone. Choir pads and flute rise through classic major chords while crystal bowls ring on the 528 Hz root.",
+  "best_for": [
+   "loving-kindness practice",
+   "quiet evenings",
+   "writing a letter"
+  ],
+  "image": "A glowing heart shaped lantern of frosted glass resting on calm dark water, soft rose and gold light spreading outward in rings, misty background. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: light pulses slowly like a heartbeat, gentle rings spread on the water. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe from the middle of your chest",
+   "question": [
+    "Who are you grateful for tonight?",
+    "Tag them or whisper it."
+   ],
+   "countdown": "Hand on your heart. 20 seconds.",
+   "unwind": [
+    "Somebody is glad that you exist",
+    [
+     "Let that be true.",
+     "Let it land.",
+     "Rest there."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 27,
+  "title": "Emerald Canopy",
+  "hours": 2,
+  "hz": 528,
+  "mode": "lydian",
+  "chords": [
+   1,
+   2,
+   5,
+   1
+  ],
+  "chord_seconds": 13,
+  "pad": "warm",
+  "voices": "choir",
+  "lead": "kalimba",
+  "counter": "handpan",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "rain",
+  "brightness": 2800,
+  "space": 6,
+  "style": "Rainforest Calm Music",
+  "story": "High leaves, warm rain and green light all the way down. Kalimba drips between warm pads as a soft downpour moves over the canopy.",
+  "best_for": [
+   "studying",
+   "plant care",
+   "an afternoon reset"
+  ],
+  "image": "Looking across a lush rainforest canopy in warm rain, one giant tree with glowing emerald leaves at the centre, mist rising, shafts of green gold light. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: rain falls softly, mist rises through the canopy, leaves tremble. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in green for 30 seconds",
+   "question": [
+    "How many plants do you own? Be honest.",
+    "No judgement here."
+   ],
+   "countdown": "Stand under the leaves for 20 seconds",
+   "unwind": [
+    "It is raining in the rainforest now",
+    [
+     "Warm air.",
+     "Green light.",
+     "Slow drops."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 28,
+  "title": "Softly Becoming",
+  "hours": 3,
+  "hz": 528,
+  "mode": "dorian",
+  "chords": [
+   1,
+   4,
+   5,
+   1
+  ],
+  "chord_seconds": 14,
+  "pad": "strings",
+  "voices": "glass",
+  "lead": "harp",
+  "counter": "piano",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2600,
+  "space": 6,
+  "style": "Morning Renewal Music",
+  "story": "Not a transformation, just a slightly softer morning. Strings and harp move through dorian chords that keep turning gently toward the light.",
+  "best_for": [
+   "waking up slowly",
+   "new routines",
+   "stretching"
+  ],
+  "image": "A half open chrysalis hanging from a twig at sunrise, pearl pink light glowing through it, dew drops, creamy blurred meadow background. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: dew drops glisten, morning light slowly brightens, the twig sways slightly. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Start again with this breath",
+   "question": [
+    "What are you becoming, slowly?",
+    "There is no deadline."
+   ],
+   "countdown": "Soften for 20 seconds",
+   "unwind": [
+    "You are allowed to change slowly",
+    [
+     "Not all at once.",
+     "Not for anyone.",
+     "Softly."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 29,
+  "title": "Dream Sanctuary",
+  "hours": 8,
+  "hz": 528,
+  "mode": "major",
+  "chords": [
+   1,
+   4,
+   3,
+   4
+  ],
+  "chord_seconds": 16,
+  "pad": "warm",
+  "voices": "hollow",
+  "lead": "piano",
+  "counter": "celesta",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "ocean",
+  "brightness": 1600,
+  "space": 8,
+  "style": "Deep Sleep Music",
+  "story": "A bedroom at the edge of the sea with every window open. Slow piano notes and a faint music-box celesta drift over warm pads and crystal bowls, rolling with the tide for eight hours.",
+  "best_for": [
+   "sleeping all night",
+   "travel",
+   "shift workers resting by day"
+  ],
+  "image": "A canopy bed with white linen standing on a calm moonlit shoreline, sheer curtains glowing softly, shallow still water around it, lavender night sky. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: sheer curtains billow slowly, tiny waves reach the bed, stars shimmer. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in the sea through an open window",
+   "question": [
+    "Window open or closed when you sleep?",
+    "This divides households."
+   ],
+   "countdown": "The bed is by the sea tonight",
+   "unwind": [
+    "Every window is open to the sea",
+    [
+     "Cool pillow.",
+     "Slow waves.",
+     "Goodnight."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 30,
+  "title": "Lotus Opening",
+  "hours": 2,
+  "hz": 528,
+  "mode": "mixolydian",
+  "chords": [
+   1,
+   7,
+   4,
+   5
+  ],
+  "chord_seconds": 15,
+  "pad": "glass",
+  "voices": "strings",
+  "lead": "flute",
+  "counter": "kalimba",
+  "bowls": "himalayan",
+  "drone": "tanpura",
+  "nature": "none",
+  "brightness": 2700,
+  "space": 7,
+  "style": "Yoga & Meditation Music",
+  "story": "A flower that opens at its own pace, from mud to morning. A bansuri-like flute, glass pads, tanpura and bowls unfold phrase by phrase.",
+  "best_for": [
+   "yoga flow",
+   "meditation",
+   "slow mornings"
+  ],
+  "image": "A single pink lotus opening on a dark still pond at dawn, soft inner glow, large round leaves with water beads, low golden mist. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: lotus petals open very slightly, mist drifts, water beads tremble. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Open a little with each inhale",
+   "question": [
+    "Are you a morning or a midnight person?",
+    "Lotus or moon?"
+   ],
+   "countdown": "Unfold for 20 seconds. Eyes closed.",
+   "unwind": [
+    "The lotus does not rush the morning",
+    [
+     "Mud first.",
+     "Then water.",
+     "Then light."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 31,
+  "title": "Silk and Honey",
+  "hours": 3,
+  "hz": 528,
+  "mode": "minor",
+  "chords": [
+   6,
+   3,
+   7,
+   1
+  ],
+  "chord_seconds": 13,
+  "pad": "warm",
+  "voices": "strings",
+  "lead": "cello",
+  "counter": "harp",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2200,
+  "space": 6,
+  "style": "Soothing Cello Music",
+  "story": "Something smooth poured slowly over something worn. A low cello sings over warm pads and crystal bowls, close and unhurried, in a tender minor key.",
+  "best_for": [
+   "quiet company",
+   "evening skincare",
+   "a slow dinner"
+  ],
+  "image": "Folds of champagne coloured silk with a slow ribbon of golden honey light flowing across them, rich warm shadows, one small brass bowl at the centre. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: silk folds ripple slowly, golden light glides across the fabric. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Let the next breath pour slowly",
+   "question": [
+    "What is your favourite comfort food?",
+    "I am taking notes."
+   ],
+   "countdown": "Slow as honey. 20 seconds.",
+   "unwind": [
+    "Some evenings should be slow as honey",
+    [
+     "Nothing sharp.",
+     "Nothing fast.",
+     "Only warm."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 32,
+  "title": "Sunlight Through Leaves",
+  "hours": 2,
+  "hz": 528,
+  "mode": "major",
+  "chords": [
+   4,
+   5,
+   6,
+   1
+  ],
+  "chord_seconds": 12,
+  "pad": "glass",
+  "voices": "warm",
+  "lead": "harp",
+  "counter": "guitar",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "wind",
+  "brightness": 3300,
+  "space": 5,
+  "style": "Morning Calm Music",
+  "story": "Light that arrives in pieces and lands on your hands. Harp and glass pads sparkle through bright major chords as a breeze rearranges the shade.",
+  "best_for": [
+   "morning coffee",
+   "tidying",
+   "light creative work"
+  ],
+  "image": "Sunbeams streaming through fresh green leaves onto a mossy clearing, one wooden bench at the centre, sparkling pollen in the air, bright airy palette. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: leaves flutter, sunbeams shift, golden pollen floats. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in the first light of the day",
+   "question": [
+    "First thing you do in the morning?",
+    "Coffee counts."
+   ],
+   "countdown": "Feel the sun on your eyelids",
+   "unwind": [
+    "You slept. The sun came back.",
+    [
+     "Good morning.",
+     "No rush.",
+     "Look up."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 33,
+  "title": "Blue Glass Ocean",
+  "hours": 4,
+  "hz": 528,
+  "mode": "lydian",
+  "chords": [
+   1,
+   3,
+   2,
+   1
+  ],
+  "chord_seconds": 15,
+  "pad": "hollow",
+  "voices": "glass",
+  "lead": "bell",
+  "counter": "handpan",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "ocean",
+  "brightness": 2400,
+  "space": 8,
+  "style": "Ocean Meditation Music",
+  "story": "Sunlight seen from below the waves. Hollow pads, slow bells and crystal bowls drift through wide lydian chords in a deep blue swell.",
+  "best_for": [
+   "long meditations",
+   "floating",
+   "quiet offices"
+  ],
+  "image": "Turquoise glassy ocean wave frozen at its curl with sunlight glowing through it, a smooth glass sphere resting on clear water at the centre. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: sunlight ripples through the water, the glass sphere bobs slowly. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Float up as you breathe in",
+   "question": [
+    "Would you live by the ocean?",
+    "Which one?"
+   ],
+   "countdown": "Float on your back for 20 seconds",
+   "unwind": [
+    "From below, every storm looks calm",
+    [
+     "Look up.",
+     "See the light.",
+     "Float."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 34,
+  "title": "Two Hearts Resting",
+  "hours": 3,
+  "hz": 639,
+  "mode": "major",
+  "chords": [
+   1,
+   5,
+   4,
+   4
+  ],
+  "chord_seconds": 13,
+  "pad": "strings",
+  "voices": "warm",
+  "lead": "piano",
+  "counter": "guitar",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2400,
+  "space": 6,
+  "style": "Romantic Calm Piano",
+  "story": "Two chairs, one blanket and no need to talk. Piano and strings lean into warm major chords that keep coming home.",
+  "best_for": [
+   "evenings together",
+   "slow dancing in the kitchen",
+   "anniversaries"
+  ],
+  "image": "Two empty wooden chairs side by side on a porch, one shared knitted blanket over both, warm string light above, quiet blue evening garden. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: string lights sway gently, blanket fringe moves in the breeze. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe with someone you love",
+   "question": [
+    "Who would you share this silence with?",
+    "Send it to them."
+   ],
+   "countdown": "Hold someone's hand for 20 seconds",
+   "unwind": [
+    "The best silences are shared",
+    [
+     "No need to talk.",
+     "Lean in.",
+     "Stay."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 35,
+  "title": "Bridge of Kindness",
+  "hours": 2,
+  "hz": 639,
+  "mode": "mixolydian",
+  "chords": [
+   4,
+   1,
+   7,
+   1
+  ],
+  "chord_seconds": 14,
+  "pad": "choir",
+  "voices": "warm",
+  "lead": "harp",
+  "counter": "handpan",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "stream",
+  "brightness": 2700,
+  "space": 7,
+  "style": "Loving Kindness Music",
+  "story": "Small kindnesses laid end to end until they reach the other side. Choir pads and harp cross a running stream in a warm mixolydian key.",
+  "best_for": [
+   "loving-kindness meditation",
+   "hard days",
+   "calling an old friend"
+  ],
+  "image": "An old arched stone bridge over a gentle stream, climbing roses along its rail, a soft glow at the far end, golden green spring light. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: stream flows under the bridge, rose petals drift down. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in for you, out for someone else",
+   "question": [
+    "What is the kindest thing anyone did for you?",
+    "I would love to read it."
+   ],
+   "countdown": "Think of one kind face. Eyes closed.",
+   "unwind": [
+    "One kind word can cross any distance",
+    [
+     "Say it softly.",
+     "Say it first.",
+     "Say it to you."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 36,
+  "title": "Rose Garden at Night",
+  "hours": 3,
+  "hz": 639,
+  "mode": "dorian",
+  "chords": [
+   1,
+   3,
+   7,
+   4
+  ],
+  "chord_seconds": 13,
+  "pad": "warm",
+  "voices": "choir",
+  "lead": "flute",
+  "counter": "piano",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2500,
+  "space": 6,
+  "style": "Night Flute Music",
+  "story": "A garden that saves its scent for after dark. Flute phrases wander between warm pads and crystal bowls, dorian and a little secret.",
+  "best_for": [
+   "night journaling",
+   "balcony evenings",
+   "unwinding after guests leave"
+  ],
+  "image": "A walled rose garden at night, one large pale pink rose lit by moonlight at the centre, deep burgundy shadows, a small iron gate, drifting petals. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: petals fall slowly, moonlight glides across the roses. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in roses you cannot see",
+   "question": [
+    "What scent takes you back?",
+    "Mine is rain on dust."
+   ],
+   "countdown": "Find the gate. Close your eyes.",
+   "unwind": [
+    "Some flowers only open after dark",
+    [
+     "Walk slowly.",
+     "Breathe in.",
+     "Tell no one."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 37,
+  "title": "Held in Warmth",
+  "hours": 8,
+  "hz": 639,
+  "mode": "major",
+  "chords": [
+   1,
+   6,
+   1,
+   4
+  ],
+  "chord_seconds": 16,
+  "pad": "hollow",
+  "voices": "warm",
+  "lead": "celesta",
+  "counter": "piano",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "rain",
+  "brightness": 1500,
+  "space": 7,
+  "style": "Cozy Sleep Music",
+  "story": "The feeling of being carried in from the car, half asleep. A music-box celesta and soft piano rock between gentle major chords, with crystal bowls and rain on the window.",
+  "best_for": [
+   "all-night sleep",
+   "rainy evenings",
+   "feeling far from home"
+  ],
+  "image": "A small attic bedroom at night with a thick quilt bed under a slanted window, rain on the glass, one warm bedside lamp, soft toys on a shelf. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: rain runs down the window, lamplight glows and dims softly. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in warm, breathe out worry",
+   "question": [
+    "What made you feel safe as a child?",
+    "A person, a place, a blanket?"
+   ],
+   "countdown": "Blanket up. Eyes closed. Rain on.",
+   "unwind": [
+    "Remember being carried to bed?",
+    [
+     "Half asleep.",
+     "Rain outside.",
+     "Safe."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 38,
+  "title": "Homecoming",
+  "hours": 3,
+  "hz": 639,
+  "mode": "lydian",
+  "chords": [
+   1,
+   5,
+   6,
+   2
+  ],
+  "chord_seconds": 14,
+  "pad": "strings",
+  "voices": "choir",
+  "lead": "cello",
+  "counter": "guitar",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "wind",
+  "brightness": 2300,
+  "space": 7,
+  "style": "Heartfelt Calm Music",
+  "story": "The last bend in the road before the porch light. Cello and strings swell through lydian chords with wind at your back.",
+  "best_for": [
+   "travelling home",
+   "family evenings",
+   "looking through old photos"
+  ],
+  "image": "A winding country road at dusk leading to a small house with a glowing porch light, golden fields, violet sky, first evening star. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: field grass sways, porch light flickers warmly, clouds glide. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in. You are almost home.",
+   "question": [
+    "Where is home for you now?",
+    "It can be a person."
+   ],
+   "countdown": "Walk the last road home. Eyes closed.",
+   "unwind": [
+    "Someone left the porch light on",
+    [
+     "Keep walking.",
+     "Nearly there.",
+     "Come in."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 39,
+  "title": "Crystal Spring",
+  "hours": 2,
+  "hz": 741,
+  "mode": "major",
+  "chords": [
+   1,
+   2,
+   4,
+   1
+  ],
+  "chord_seconds": 13,
+  "pad": "glass",
+  "voices": "choir",
+  "lead": "bell",
+  "counter": "kalimba",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "stream",
+  "brightness": 3400,
+  "space": 6,
+  "style": "Crystal Bowl Music",
+  "story": "Cold water straight out of the rock. Bell tones and crystal bowls ring brightly over glass pads and a quick, clean stream.",
+  "best_for": [
+   "resetting between tasks",
+   "sound baths",
+   "morning stretching"
+  ],
+  "image": "A natural spring bubbling up among large clear quartz crystals, icy blue and white light, small rainbow glints, dark wet rock around the centre. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: water bubbles and flows, light glints move across the crystals. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in cold clear air",
+   "question": [
+    "What do you need a fresh start on?",
+    "Name it here."
+   ],
+   "countdown": "Rinse the noise away for 20 seconds",
+   "unwind": [
+    "Clean water. Clean page.",
+    [
+     "Cup your hands.",
+     "Cool your face.",
+     "Begin."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 40,
+  "title": "White Lotus Silence",
+  "hours": 3,
+  "hz": 741,
+  "mode": "lydian",
+  "chords": [
+   1,
+   7,
+   6,
+   2
+  ],
+  "chord_seconds": 15,
+  "pad": "choir",
+  "voices": "warm",
+  "lead": "flute",
+  "counter": "bell",
+  "bowls": "himalayan",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2300,
+  "space": 8,
+  "style": "Silent Mind Music",
+  "story": "The sound of a room after everyone has left. A single flute moves slowly through lydian choir pads, with distant bells and Himalayan bowls, leaving more space than sound.",
+  "best_for": [
+   "silent sitting",
+   "retreats at home",
+   "the end of yoga"
+  ],
+  "image": "One white lotus floating on perfectly black still water, soft overhead light, minimal composition, faint circular ripples, deep charcoal background. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: one slow ripple spreads across the water, light breathes softly. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Hear the silence after each breath",
+   "question": [
+    "When were you last in true silence?",
+    "Be honest."
+   ],
+   "countdown": "Listen for the quiet under the sound",
+   "unwind": [
+    "Silence is a place you can visit",
+    [
+     "Leave your shoes.",
+     "Leave your words.",
+     "Sit."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 41,
+  "title": "Morning Mist",
+  "hours": 2,
+  "hz": 741,
+  "mode": "dorian",
+  "chords": [
+   1,
+   7,
+   4,
+   7
+  ],
+  "chord_seconds": 14,
+  "pad": "hollow",
+  "voices": "strings",
+  "lead": "flute",
+  "counter": "handpan",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "wind",
+  "brightness": 2600,
+  "space": 7,
+  "style": "Morning Meditation",
+  "story": "A field that has not decided what colour it is yet. A breathy flute calls through hollow pads and a slow breeze, always circling back to the first chord.",
+  "best_for": [
+   "dawn meditation",
+   "slow walks",
+   "first coffee"
+  ],
+  "image": "A misty meadow before sunrise with one lone birch tree at the centre, silver grass heavy with dew, pale lilac and peach sky. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: mist rolls slowly across the meadow, dewy grass trembles. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe before you check your phone",
+   "question": [
+    "What is the first thing you see at dawn?",
+    "Look out, then tell me."
+   ],
+   "countdown": "Give the morning 20 seconds first",
+   "unwind": [
+    "The day has not asked for anything yet",
+    [
+     "No messages.",
+     "No plans.",
+     "Only mist."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 42,
+  "title": "Open Sky Focus",
+  "hours": 4,
+  "hz": 741,
+  "mode": "mixolydian",
+  "chords": [
+   1,
+   4,
+   5,
+   4
+  ],
+  "chord_seconds": 12,
+  "pad": "warm",
+  "voices": "glass",
+  "lead": "kalimba",
+  "counter": "guitar",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2800,
+  "space": 5,
+  "style": "Calm Focus Music",
+  "story": "Nothing above you but room to think. Kalimba taps a light, steady pattern over warm mixolydian pads, made to stay out of the way.",
+  "best_for": [
+   "deep work",
+   "studying",
+   "writing"
+  ],
+  "image": "A vast pale blue sky over a flat salt lake mirroring it perfectly, one small white sailboat at the centre, crisp minimal horizon, soft clouds. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: clouds drift slowly, mirrored reflection shimmers. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "One breath, then one task",
+   "question": [
+    "What are you working on right now?",
+    "Report back when it is done."
+   ],
+   "countdown": "Clear your desk. Clear your eyes.",
+   "unwind": [
+    "One tab. One task. One breath.",
+    [
+     "Close the rest.",
+     "Start small.",
+     "Begin now."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 43,
+  "title": "Third Eye Twilight",
+  "hours": 3,
+  "hz": 852,
+  "mode": "minor",
+  "chords": [
+   1,
+   7,
+   6,
+   7
+  ],
+  "chord_seconds": 15,
+  "pad": "choir",
+  "voices": "hollow",
+  "lead": "bell",
+  "counter": "piano",
+  "bowls": "himalayan",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 2400,
+  "space": 8,
+  "style": "Twilight Meditation",
+  "story": "The moment when shapes lose their edges and other things come clear. Choir pads, distant bells and bowls turn through dark minor chords.",
+  "best_for": [
+   "evening meditation",
+   "dream journaling",
+   "slow breathing"
+  ],
+  "image": "A dark violet twilight landscape with a glowing indigo orb hovering above a still circular pool at the centre, black mountain silhouettes, faint stars. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: the orb pulses slowly, reflections ripple, stars appear and fade. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in the space between your brows",
+   "question": [
+    "Do you remember your dreams?",
+    "Tell me the last one."
+   ],
+   "countdown": "Look inward for 20 seconds",
+   "unwind": [
+    "Twilight is when the mind goes quiet",
+    [
+     "Edges blur.",
+     "Thoughts thin.",
+     "See."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 44,
+  "title": "Starlit Passage",
+  "hours": 8,
+  "hz": 852,
+  "mode": "lydian",
+  "chords": [
+   1,
+   6,
+   2,
+   1
+  ],
+  "chord_seconds": 16,
+  "pad": "warm",
+  "voices": "choir",
+  "lead": "violin",
+  "counter": "bell",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 1700,
+  "space": 9,
+  "style": "Space Sleep Music",
+  "story": "A long crossing with the engines off. A slow violin and distant bells drift over warm pads and crystal bowls, through the widest reverb here, for eight hours between stars.",
+  "best_for": [
+   "overnight sleep",
+   "space lovers",
+   "long flights"
+  ],
+  "image": "A tiny glowing capsule drifting past a huge ringed planet in deep space, soft teal and magenta nebula, countless fine stars, immense quiet scale. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: stars drift slowly, nebula glows and shifts, capsule floats gently. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe in starlight. Four slow times.",
+   "question": [
+    "Would you go to space if it was one way?",
+    "Think about it."
+   ],
+   "countdown": "Engines off. 20 seconds of drift.",
+   "unwind": [
+    "You are drifting through space right now",
+    [
+     "No up.",
+     "No down.",
+     "No hurry."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 45,
+  "title": "Inner Lighthouse",
+  "hours": 3,
+  "hz": 852,
+  "mode": "major",
+  "chords": [
+   6,
+   5,
+   4,
+   1
+  ],
+  "chord_seconds": 14,
+  "pad": "hollow",
+  "voices": "strings",
+  "lead": "piano",
+  "counter": "celesta",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "ocean",
+  "brightness": 2300,
+  "space": 7,
+  "style": "Ocean Piano Music",
+  "story": "A light you keep for yourself, turning slowly through fog. A soft piano steps over hollow pads while the sea moves below the rocks.",
+  "best_for": [
+   "hard nights",
+   "journaling",
+   "quiet decisions"
+  ],
+  "image": "A white lighthouse on a small rocky island at night, warm beam cutting through soft fog, calm dark sea, deep teal sky, faint stars. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: lighthouse beam turns slowly, fog drifts, waves lap at the rocks. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Let the light pass over you and breathe",
+   "question": [
+    "Who has been a light for you?",
+    "Say their name."
+   ],
+   "countdown": "Watch the beam turn. Eyes closed.",
+   "unwind": [
+    "Fog does not mean you are lost",
+    [
+     "Stay where you are.",
+     "The light comes round.",
+     "Wait for it."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 46,
+  "title": "Silver Thread",
+  "hours": 2,
+  "hz": 852,
+  "mode": "dorian",
+  "chords": [
+   4,
+   3,
+   1,
+   7
+  ],
+  "chord_seconds": 13,
+  "pad": "glass",
+  "voices": "choir",
+  "lead": "harp",
+  "counter": "bell",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 3100,
+  "space": 7,
+  "style": "Intuition Meditation",
+  "story": "A single line connecting things you had nearly forgotten. Harp and glass pads weave through dorian chords, with crystal bowls where the threads cross.",
+  "best_for": [
+   "creative work",
+   "tarot or journaling",
+   "late evenings"
+  ],
+  "image": "A glowing silver thread weaving through floating glass beads in a dark blue space, one bright bead at the centre, delicate reflections, soft bokeh. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: the thread shimmers with travelling light, beads turn slowly. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Follow the thread as you breathe",
+   "question": [
+    "What did your gut tell you today?",
+    "Did you listen?"
+   ],
+   "countdown": "Hold the thread. Close your eyes.",
+   "unwind": [
+    "You already know the answer",
+    [
+     "Ask quietly.",
+     "Wait longer.",
+     "There."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 47,
+  "title": "Crown of Stillness",
+  "hours": 2,
+  "hz": 963,
+  "mode": "major",
+  "chords": [
+   1,
+   4,
+   2,
+   5
+  ],
+  "chord_seconds": 15,
+  "pad": "choir",
+  "voices": "strings",
+  "lead": "bell",
+  "counter": "celesta",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 3000,
+  "space": 9,
+  "style": "Stillness Meditation",
+  "story": "The top step, where there is nothing left to do but look. Choir pads, bells and crystal bowls open into the largest, brightest space of the set.",
+  "best_for": [
+   "closing a meditation",
+   "quiet mornings",
+   "sitting by a window"
+  ],
+  "image": "A circle of soft white and violet light floating above a still marble platform in the clouds, pale gold sun behind, vast quiet sky. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: the light ring rotates slowly, clouds flow past the platform. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Lift your head. Soften. Breathe.",
+   "question": [
+    "What does stillness feel like to you?",
+    "One word."
+   ],
+   "countdown": "Sit tall. Eyes closed. 20 seconds.",
+   "unwind": [
+    "Stillness is something you can wear",
+    [
+     "Chin soft.",
+     "Crown tall.",
+     "Quiet."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 48,
+  "title": "Cathedral of Clouds",
+  "hours": 3,
+  "hz": 963,
+  "mode": "lydian",
+  "chords": [
+   1,
+   5,
+   7,
+   2
+  ],
+  "chord_seconds": 16,
+  "pad": "strings",
+  "voices": "choir",
+  "lead": "violin",
+  "counter": "harp",
+  "bowls": "crystal",
+  "drone": "none",
+  "nature": "wind",
+  "brightness": 2500,
+  "space": 9,
+  "style": "Ethereal Sleep Music",
+  "story": "Architecture made of weather. A high, quiet violin climbs through wide string pads and lydian chords, with harp, crystal bowls and high wind, like light through tall windows.",
+  "best_for": [
+   "sleeping on planes",
+   "drawing",
+   "cloud watching"
+  ],
+  "image": "Towering clouds shaped like the arches of a cathedral, one huge beam of golden light falling through the centre, tiny birds, pale blue and cream. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: clouds billow slowly, the light beam shifts, birds glide far away. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Breathe up into the tallest cloud",
+   "question": [
+    "What do you see in the clouds today?",
+    "I saw a whale."
+   ],
+   "countdown": "Look up, then close your eyes",
+   "unwind": [
+    "Some places are built only of light",
+    [
+     "No walls.",
+     "No doors.",
+     "Come in."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 49,
+  "title": "Infinite Garden",
+  "hours": 3,
+  "hz": 963,
+  "mode": "mixolydian",
+  "chords": [
+   1,
+   5,
+   4,
+   7
+  ],
+  "chord_seconds": 13,
+  "pad": "warm",
+  "voices": "choir",
+  "lead": "flute",
+  "counter": "guitar",
+  "bowls": "himalayan",
+  "drone": "tanpura",
+  "nature": "stream",
+  "brightness": 2700,
+  "space": 7,
+  "style": "Garden Meditation Music",
+  "story": "A path that keeps finding another gate. Flute, tanpura, bowls and a small stream return again and again, never quite the same way.",
+  "best_for": [
+   "yoga",
+   "gardening",
+   "slow afternoons"
+  ],
+  "image": "An endless symmetrical garden of archways covered in white wisteria, a narrow water channel leading to the glowing centre, warm late light. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: water flows along the channel, wisteria sways, petals drift. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "One gate for every breath",
+   "question": [
+    "Which flower would you plant everywhere?",
+    "I am planning a garden."
+   ],
+   "countdown": "Walk through one more gate. Eyes closed.",
+   "unwind": [
+    "There is always another garden gate",
+    [
+     "Walk.",
+     "Pause.",
+     "Walk again."
+    ]
+   ]
+  }
+ },
+ {
+  "number": 50,
+  "title": "The Last Star Before Morning",
+  "hours": 8,
+  "hz": 963,
+  "mode": "minor",
+  "chords": [
+   1,
+   6,
+   7,
+   3
+  ],
+  "chord_seconds": 16,
+  "pad": "hollow",
+  "voices": "choir",
+  "lead": "piano",
+  "counter": "bell",
+  "bowls": "none",
+  "drone": "none",
+  "nature": "none",
+  "brightness": 1700,
+  "space": 8,
+  "style": "Deep Sleep Piano",
+  "story": "The last light still on before the sky turns. Hollow pads and a distant piano play slow minor chords for eight hours, right up to the edge of day.",
+  "best_for": [
+   "sleeping until morning",
+   "waking at 4 am",
+   "very early starts"
+  ],
+  "image": "A single bright star low over a dark lake just before dawn, thin band of pale orange on the horizon, black pine silhouettes, deep blue gradient sky. Cinematic 16:9, main subject centred, ultra detailed, calm mood, no text, no logos, no people",
+  "animation": "Fixed camera, seamless loop: the star twinkles slowly, the horizon glow deepens, water barely moves. No cuts, no camera movement",
+  "hooks": {
+   "breathe": "Stay with the last star for 4 breaths",
+   "question": [
+    "Awake at 4 am again?",
+    "You are not the only one."
+   ],
+   "countdown": "One star left. Close your eyes.",
+   "unwind": [
+    "If it is 4 am and you are still awake",
+    [
+     "Morning will come.",
+     "It does not need you yet.",
+     "Rest."
+    ]
+   ]
+  }
+ }
+]

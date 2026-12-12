@@ -1,4 +1,4 @@
-# Core pipeline (render.py, shorts.py, preflight.py)
+# Everything except musicgen.py. FFmpeg 7+ is also needed: run ./ready.py to check
 numpy>=2.0
 Pillow>=10.0
 

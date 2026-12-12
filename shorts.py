@@ -8,6 +8,8 @@ Writes output/shorts/<song>/1-breathe.mp4 2-question.mp4 3-countdown.mp4 4-unwin
 
 Formats follow what works for sleep/meditation Shorts: do-it-with-me breathing, a comment
 question, an eyes-closed countdown, slow affirmations. Each ends on "full version linked above".
+Songs from titles.json get their own hooks, a full-screen moving picture cut from the long video,
+a line that moves with the music, and a start point where the music is already full.
 Every Short is unique: its own slice of the song, its own camera move over the artwork, and an
 opening line no other Short on the channel has used (tracked through every shorts.json).
 """
@@ -24,14 +26,15 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from render import AUDIO_EXTS, IMAGE_EXTS, IMAGES, MUSIC, OUTPUT, ffmpeg, parse, save
+from compose import catalogue
+from render import AUDIO_EXTS, MUSIC, OUTPUT, artwork, duration, ffmpeg, parse, save, still
 
 SHORTS = OUTPUT / "shorts"
 W, H, FPS = 1080, 1920, 30
 GOLD, CREAM = (236, 200, 132), (252, 245, 232)
 FADE = 0.7          # seconds for text to fade in or out
-CTA = 6.5           # seconds of end card ("full version is linked above")
-WORKERS = 2         # Shorts rendered at once; each takes about 1 GB of memory
+CTA = 5.5           # seconds of end card ("full version is linked above")
+WORKERS = 1         # Shorts rendered at once; each takes about 0.6 GB of memory
 TOP, CARD, BOTTOM = 420, 960, 1430  # centre y of hook text, artwork card, captions
 CARD_H = 720
 FONTS = [Path.home() / ".local/share/fonts", Path("/usr/share/fonts")]
@@ -159,15 +162,16 @@ def smooth(x):
     return x * x * (3 - 2 * x)
 
 
-def plan(kind, line, hours, hz):
+def plan(kind, line, hours, hz, name=""):
     """What a Short shows: (length, timed texts [(start, end, image, center y)], extra drawing per frame)."""
     _, length = KINDS[kind]
     end = length - CTA
-    texts = [(0.2, length, text(f"{hz:g} Hz", "title", 46, GOLD), 190)]  # badge for the whole Short
+    badge = f"{name} · {hz:g} Hz" if name else f"{hz:g} Hz"
+    texts = [(-1, length + 1, text(badge, "title", 40 if name else 46, GOLD), 190)]  # for the whole Short
     draw = None
 
     if kind == "breathe":
-        texts += [(0.2, 4.6, text(line, "title", 70), TOP)]
+        texts += [(-1, 4.6, text(line, "title", 70), TOP)]
         disc = Image.new("RGBA", (720, 720), (0, 0, 0, 0))
         ImageDraw.Draw(disc).ellipse((58, 58, 662, 662), fill=GOLD + (70,))
         disc = disc.filter(ImageFilter.GaussianBlur(28))
@@ -188,7 +192,7 @@ def plan(kind, line, hours, hz):
 
     elif kind == "question":
         hook, follow = line
-        texts += [(0.2, end, text(hook, "title", 74), TOP), (3.5, end, text(follow, "body", 64), BOTTOM)]
+        texts += [(-1, end, text(hook, "title", 74), TOP), (3.5, end, text(follow, "body", 64), BOTTOM)]
         pill = Image.new("RGBA", (520, 120), (0, 0, 0, 0))
         ImageDraw.Draw(pill).rounded_rectangle((4, 4, 516, 116), 58, fill=(20, 14, 6, 150), outline=GOLD + (255,), width=4)
         word = text("Comment below", "title", 44)
@@ -202,7 +206,7 @@ def plan(kind, line, hours, hz):
                 frame.alpha_composite(fade(pill.resize(size, Image.BILINEAR), k), (W // 2 - size[0] // 2, CARD - size[1] // 2))
 
     elif kind == "countdown":
-        texts += [(0.2, 5, text(line, "title", 70), TOP), (5, end, text("eyes closed, just listen", "body", 60), BOTTOM)]
+        texts += [(-1, 5, text(line, "title", 70), TOP), (5, end, text("eyes closed, just listen", "body", 60), BOTTOM)]
         numbers = [text(str(n), "title", 170) for n in range(21)]
 
         def draw(frame, t):
@@ -220,7 +224,7 @@ def plan(kind, line, hours, hz):
 
     else:  # unwind
         hook, lines = line
-        texts += [(0.2, 6, text(hook, "title", 66), TOP)]
+        texts += [(-1, 6, text(hook, "title", 66), TOP)]
         span = (end - 6) / len(lines)
         texts += [(6 + i * span, 6 + (i + 1) * span, text(l, "body", 84), BOTTOM) for i, l in enumerate(lines)]
 
@@ -264,6 +268,63 @@ def background(image, move):
     return frame
 
 
+def immersive(picture, length, move):
+    """Returns frame(t, length): the long video itself, filling the screen, slowly panning, darkened
+    where text sits. Frames come in order, so call it once per frame."""
+    x0, x1 = (0.5 + 0.3 * (x - 0.5) for x in move[:2])  # stay near the middle, where the subject is
+    reader = subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-threads", "1", "-filter_threads", "1", "-i", str(picture), "-vf",
+         f"fps={FPS},scale=-2:{H}:flags=lanczos,crop={W}:{H}:x='(iw-ow)*({x0}+({x1 - x0})*t/{length})'",
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    y = np.linspace(0, 1, H)
+    dark = 40 + 150 * np.clip(1 - y / 0.36, 0, 1) ** 0.8 + 170 * np.clip((y - 0.62) / 0.38, 0, 1) ** 0.8
+    shade = Image.new("RGBA", (W, H), (6, 8, 16, 0))
+    shade.putalpha(Image.fromarray(np.repeat(dark[:, None], W, 1).clip(0, 215).astype(np.uint8)))
+    size, last = W * H * 3, [None]
+
+    def frame(t, length):
+        data = reader.stdout.read(size)
+        if len(data) == size:
+            last[0] = data
+        if last[0] is None:
+            raise RuntimeError("could not read the long video")
+        return Image.alpha_composite(Image.frombytes("RGB", (W, H), last[0]).convert("RGBA"), shade)
+
+    frame.close = lambda: (reader.kill(), reader.communicate())  # it always has a spare second left to send
+    return frame
+
+
+def music_line(sound, length, bars=33):
+    """Returns draw(frame, t): a small row of bars that follows the music, low notes in the middle."""
+    rate = 8000
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(sound), "-ac", "1", "-ar", str(rate), "-f", "f32le", "-"], check=True, capture_output=True).stdout
+    sound, half = np.pad(np.frombuffer(raw, np.float32), 2048), bars // 2 + 1
+    freqs, edges = np.fft.rfftfreq(4096, 1 / rate), np.geomspace(90, 1600, half + 1)
+    levels = []
+    for i in range(round(length * FPS)):
+        at = round(i * rate / FPS)
+        power = np.abs(np.fft.rfft(np.pad(sound[at:at + 4096], (0, max(0, 4096 - len(sound) + at))) * np.hanning(4096))) ** 2
+        levels.append([10 * np.log10(power[(freqs >= a) & (freqs < b)].max() + 1e-9) for a, b in zip(edges, edges[1:])])
+    levels = np.array(levels)
+    low, high = np.percentile(levels, [15, 99.5], axis=0)
+    levels = ((levels - low) / (high - low + 1e-6)).clip(0, 1)
+    for i in range(1, len(levels)):  # rise gently, fall slowly
+        levels[i] = levels[i - 1] + (levels[i] - levels[i - 1]) * np.where(levels[i] > levels[i - 1], 0.3, 0.1)
+    step, tall = 17, 84
+
+    def draw(frame, t):
+        row = levels[min(len(levels) - 1, round(t * FPS))]
+        strip = Image.new("RGBA", (bars * step, tall), (0, 0, 0, 0))
+        pen = ImageDraw.Draw(strip)
+        for b in range(bars):
+            away = abs(b - bars // 2)
+            size = 6 + (tall - 6) * row[away] * (1 - 0.6 * away / half)
+            pen.rounded_rectangle((b * step + 5, (tall - size) / 2, b * step + 11, (tall + size) / 2), 3, fill=GOLD + (round(210 - 130 * away / half),))
+        frame.alpha_composite(strip, (W // 2 - strip.width // 2, 1245))
+
+    return draw
+
+
 def particles(seed, count=34):
     """Gold motes drifting upward: returns draw(frame, t)."""
     rng = np.random.default_rng(seed)
@@ -293,23 +354,45 @@ def segments(song_seconds, lengths):
     return [round(first + i * slot + max(0.0, (slot - length) / 2), 2) for i, length in enumerate(lengths)]
 
 
-def render_one(video, image, kind, line, hours, hz, move, seed, start, dest):
-    length, texts, draw = plan(kind, line, hours, hz)
-    bg, motes = background(image, move), particles(seed)
+def fullest(song, starts, lengths):
+    """Move each start, within its own slot, to where the next four seconds are loudest: a Short that opens quietly gets skipped."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(song), "-ac", "1", "-ar", "2000", "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout
+    loud = np.sqrt((np.frombuffer(raw, np.float32)[:len(raw) // 4 // 2000 * 2000].reshape(-1, 2000) ** 2).mean(1))
+    out = []
+    for i, (start, length) in enumerate(zip(starts, lengths)):
+        first = math.ceil(out[-1] + lengths[i - 1]) if out else 5
+        last = max(first, int((starts[i + 1] if i + 1 < len(starts) else len(loud) - 8) - length))
+        out.append(max(range(first, last + 1), key=lambda s: loud[s:s + 4].mean()))
+    return out
+
+
+def render_one(video, image, kind, line, hours, hz, move, seed, start, dest, name=""):
+    length, texts, draw = plan(kind, line, hours, hz, name)
+    # Cut the slice out first: opening a video of many hours costs each FFmpeg about 100 MB.
+    sound, picture = dest.with_name(f"{dest.stem}.part.wav"), dest.with_name(f"{dest.stem}.part.mkv")
+    ffmpeg("-ss", str(start), "-t", str(length + 1), "-i", str(video), "-vn", str(sound))
+    if name:
+        ffmpeg("-ss", str(start), "-t", str(length + 4), "-i", str(video), "-an", "-c", "copy", str(picture))
+    bg, motes = (immersive(picture, length, move) if name else background(image, move)), particles(seed, 16 if name else 34)
+    bars = music_line(sound, length) if name and kind in ("question", "unwind") else None
     part = dest.with_name(f"{dest.stem}.part.mp4")
+    # No -shortest: it holds back 10 s of raw frames (about 1 GB), and both inputs already have the same length.
     enc = subprocess.Popen(
         ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
          "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-         "-ss", str(start), "-t", str(length), "-i", str(video), "-map", "0:v", "-map", "1:a",
+         "-t", str(length), "-i", str(sound), "-map", "0:v", "-map", "1:a",
          "-af", f"afade=t=in:d=0.8,afade=t=out:st={length - 2}:d=2",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-         "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(part)],
+         "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(part)],
         stdin=subprocess.PIPE)
     try:
         for i in range(round(length * FPS)):
             t = i / FPS
             frame = bg(t, length)
             motes(frame, t)
+            if bars:
+                bars(frame, t)
             if draw:
                 draw(frame, t)
             for begin, end, img, cy in texts:
@@ -320,6 +403,10 @@ def render_one(video, image, kind, line, hours, hz, move, seed, start, dest):
             enc.stdin.write(frame.tobytes())
     finally:
         enc.stdin.close()
+        if name:
+            bg.close()
+        sound.unlink()
+        picture.unlink(missing_ok=True)
         code = enc.wait()
     if code:
         raise RuntimeError(f"ffmpeg failed on {dest.name}")
@@ -338,13 +425,7 @@ def pick(pool, used, seed):
     return next((line for line in order if hook_of(line) not in used), order[0])
 
 
-def seconds(path):
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
-                         check=True, capture_output=True, text=True).stdout
-    return float(out)
-
-
-def make(video, image, song_seconds, hours, hz):
+def make(video, image, song, hours, hz):
     """Render whichever of the video's four Shorts are missing; returns their paths."""
     folder = SHORTS / video.stem
     folder.mkdir(parents=True, exist_ok=True)
@@ -352,17 +433,21 @@ def make(video, image, song_seconds, hours, hz):
     done = {s["file"]: s for s in json.loads(sheet.read_text())} if sheet.exists() else {}
     seed = zlib.crc32(video.stem.encode())
     used = used_lines(video.stem) | {s["hook"] for s in done.values()}
-    starts = segments(song_seconds, [length for _, length in KINDS.values()])
+    lengths = [length for _, length in KINDS.values()]
+    starts = segments(duration(song), lengths)
+    title = catalogue().get(video.stem)
+    if title:
+        starts = fullest(song, starts, lengths)
 
     jobs = []
     for i, (kind, (pool, _)) in enumerate(KINDS.items()):
         dest = folder / f"{i + 1}-{kind}.mp4"
         if dest.exists() and dest.name in done:
             continue
-        line = pick(pool, used, seed + i)
+        line = title["hooks"][kind] if title else pick(pool, used, seed + i)
         used.add(hook_of(line))
         jobs.append((dest, line, (video, image, kind, line, hours, hz, move_for(seed + i),
-                                  seed + i, starts[i], dest)))
+                                  seed + i, starts[i], dest, title["title"] if title else "")))
     if jobs:
         print(f"  rendering {len(jobs)} of {len(KINDS)} shorts")
         with ProcessPoolExecutor(WORKERS) as workers:
@@ -385,18 +470,19 @@ def main():
     """python3 shorts.py                       every video in output/
        python3 shorts.py secondsong thirdsong  only videos whose name contains one of these words"""
     failed, only = 0, [word.lower() for word in sys.argv[1:]]
+    images = artwork()
     for video in sorted(OUTPUT.glob("*.mp4")):
         if only and not any(word in video.stem.lower() for word in only):
             continue
         spec = parse(video.stem)
-        image, song = find(IMAGES, video.stem, IMAGE_EXTS), find(MUSIC, video.stem, AUDIO_EXTS)
+        image, song = images.get(video.stem), find(MUSIC, video.stem, AUDIO_EXTS)
         if not (spec and image and song):
             print(f"SKIP {video.name}: needs a matching image in images/ and song in music/")
             failed += 1
             continue
         print(f"SHORTS {video.stem}")
         try:
-            make(video, image, seconds(song), *spec)
+            make(video, still(image), song, *spec)
         except Exception as error:  # one bad video must not stop the batch
             print(f"FAILED {video.name}: {error}")
             failed += 1

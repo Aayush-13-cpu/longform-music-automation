@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """music/3hr-528hz-song.mp3 + images/3hr-528hz-song.png -> output/3hr-528hz-song.mp4
 
+The picture can also be a short animation (images/3hr-528hz-song.mp4): its end is blended into
+its start, so it loops without a jump for the whole video. If both exist, the animation is used.
+
 Run: python3 render.py            render everything not rendered yet
      python3 render.py --preview  save a 40s clip around each loop join to output/preview/
      python3 render.py --check    save a short test video of each song to output/check/,
                                   to upload privately and pass YouTube's copyright check first
+Add words to do only the songs whose names contain one of them: python3 render.py cradle
 """
 import difflib
 import json
@@ -25,10 +29,12 @@ PREVIEW = OUTPUT / "preview"
 CHECK = OUTPUT / "check"
 AUDIO_EXTS = {".mp3", ".wav", ".flac", ".m4a", ".aac", ".ogg", ".opus"}
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+ANIMATION_EXTS = {".mp4", ".mov", ".webm", ".mkv", ".gif"}
 NAME = re.compile(r"(\d+(?:\.\d+)?)hr-(\d+(?:\.\d+)?)hz-.+", re.I)
 
 # Knobs
-TONE_BELOW = 24.0   # background tone sits this many dB under the song's own loudness
+TONE_BELOW = 26.0   # background tone, at its fullest, sits this many dB under the song's own loudness
+TONE_SWELL = 30.0   # seconds for the tone to rise and fade away once: it breathes, so it never hums; 0 = constant
 CROSSFADE = 6.0     # seconds blended at the loop point
 END_FADE = 3.0      # seconds faded out at the very end of the output
 CHECK_MINUTES = 6   # length of --check videos: a full pass of the song plus a loop join
@@ -37,6 +43,8 @@ RATE = 48000
 FPS = 24            # smooth enough for the slow breathing zoom below
 ZOOM = 0.04         # artwork slowly zooms in this much and back out every VIDEO_CHUNK; 0 = still picture
 VIDEO_SIZE = "1920:1080"
+MOTES = 45          # specks of warm light drifting over a still picture; 0 = none
+MELT = 1.5          # seconds an animation's end blends into its start
 AUDIO_BITRATE = "320k"
 
 # Checkpoints: audio is saved piece by piece, so a stopped render resumes.
@@ -209,10 +217,12 @@ def prepare(song, hz, total):
         # The intro plays once, then audio[start:end] repeats.
         out = loop[np.where(n < start, n, start + (n - start) % repeat)].astype(np.float64)
         if hz:
-            out += tone * np.sin(2 * np.pi * hz * n / RATE)[:, None]  # unbroken: not part of the loop
+            # Counted from the start of the video, not the loop, so it never jumps.
+            swell = 0.5 - 0.5 * np.cos(2 * np.pi * n / (TONE_SWELL * RATE)) if TONE_SWELL else 1.0
+            out += (tone * swell * np.sin(2 * np.pi * hz * n / RATE))[:, None]
         return (out * np.clip((total - n) / (END_FADE * RATE), 0, 1)[:, None]).astype(np.float32)
 
-    return samples, {"start": start, "end": end, "tone": tone, "hz": hz, "total": total,
+    return samples, {"start": start, "end": end, "tone": tone, "swell": TONE_SWELL, "hz": hz, "total": total,
                      "audio_crc": zlib.crc32(loop.tobytes())}
 
 
@@ -254,6 +264,86 @@ def save(path, data):
     os.replace(part, path)
 
 
+def artwork():
+    """{song name: its picture, or its animation when there is one}"""
+    files = sorted(IMAGES.iterdir(), key=lambda p: p.suffix.lower() in ANIMATION_EXTS)
+    return {p.stem: p for p in files if p.suffix.lower() in IMAGE_EXTS | ANIMATION_EXTS}
+
+
+def still(image):
+    """A picture file for `image`: itself, or the first frame of an animation."""
+    if image.suffix.lower() not in ANIMATION_EXTS:
+        return image
+    frame = OUTPUT / "stills" / f"{image.stem}.png"
+    if not frame.exists() or frame.stat().st_mtime < image.stat().st_mtime:
+        frame.parent.mkdir(exist_ok=True)
+        ffmpeg("-i", str(image), "-frames:v", "1", "-update", "1", str(frame))
+    return frame
+
+
+def duration(path):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                                check=True, capture_output=True, text=True).stdout)
+
+
+def mote_frames(frames, w=960, h=540):
+    """Soft specks rising and swaying, as RGB frames on black. The last frame leads back into the first."""
+    rng = np.random.default_rng(7)
+    specks = []
+    for _ in range(MOTES):
+        radius = int(rng.integers(3, 11))
+        y, x = np.mgrid[-radius:radius + 1, -radius:radius + 1]
+        glow = np.exp(-(x ** 2 + y ** 2) / (radius / 2.2) ** 2) * rng.uniform(.12, .5)
+        specks.append((radius, glow[..., None] * (255, 226, 178), rng.uniform(0, w), rng.uniform(0, h), rng.uniform(5, 22),
+                       rng.integers(1, 4), rng.uniform(0, 6.3), rng.integers(3, 9)))
+    edge = 12  # specks leave the picture completely before they come back
+    for i in range(frames):
+        turn = 2 * np.pi * i / frames
+        canvas = np.zeros((h + 4 * edge, w + 4 * edge, 3), np.float32)
+        for radius, glow, x, y, sway, swings, phase, twinkles in specks:
+            cx = int(np.clip(x + sway * np.sin(swings * turn + phase), -edge, w + edge - 1)) + 2 * edge
+            cy = int((y - (h + 2 * edge) * i / frames) % (h + 2 * edge)) + edge
+            canvas[cy - radius:cy + radius + 1, cx - radius:cx + radius + 1] += glow * (.6 + .4 * np.sin(twinkles * turn + phase))
+        yield canvas[2 * edge:-2 * edge, 2 * edge:-2 * edge].clip(0, 255).astype(np.uint8).tobytes()
+
+
+def picture(image, part):
+    """The stretch of video that gets repeated for the whole length."""
+    w, h = map(int, VIDEO_SIZE.split(":"))
+    encoder = ("-c:v", "libx264", "-preset", "medium", "-crf", "21", "-g", str(FPS * 2), str(part))
+    if image.suffix.lower() in ANIMATION_EXTS:
+        length = duration(image)
+        if length < 2:
+            raise ValueError("the animation is under 2 seconds long")
+        melt = min(MELT, length / 4)
+        ffmpeg("-i", str(image), "-filter_complex",
+               f"[0:v]fps={FPS},scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},setsar=1,"
+               f"format=yuv420p,split[a][b];[a]trim=end={melt},setpts=PTS-STARTPTS,fps={FPS}[head];"
+               f"[b]trim=start={melt},setpts=PTS-STARTPTS,fps={FPS}[body];"
+               f"[body][head]xfade=duration={melt}:offset={length - 2 * melt}[v]",
+               "-map", "[v]", "-an", *encoder)
+        return
+    frames = FPS * VIDEO_CHUNK
+    # Cosine zoom over exactly one chunk, so repeated chunks join without a jump.
+    # Zoompan works on a 2x canvas: its whole-pixel steps become half-pixels, no visible jitter.
+    zoom = (f"[0:v]scale={2 * w}:{2 * h}:force_original_aspect_ratio=increase:flags=lanczos,crop={2 * w}:{2 * h},"
+            f"zoompan=z='1+{ZOOM / 2}*(1-cos(2*PI*on/{frames}))':d={frames}:fps={FPS}:s={w}x{h}"
+            ":x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2'")
+    run = subprocess.Popen(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(image),
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "960x540", "-r", str(FPS), "-i", "-", "-filter_complex",
+         f"{zoom},format=gbrp[a];[1:v]scale={w}:{h},format=gbrp[b];[a][b]blend=all_mode=screen,format=yuv420p[v]",
+         "-map", "[v]", "-frames:v", str(frames), *encoder], stdin=subprocess.PIPE)
+    try:
+        for frame in mote_frames(frames):
+            run.stdin.write(frame)
+        run.stdin.close()
+    except BrokenPipeError:
+        pass  # ffmpeg stopped early: its exit code says why
+    if run.wait():
+        raise RuntimeError("ffmpeg could not make the picture")
+
+
 def render(song, image, dest, hours, hz):
     """Render a video, resuming if a checkpoint exists, or a join preview when dest is a .wav."""
     total = round(hours * 3600 * RATE)
@@ -268,7 +358,7 @@ def render(song, image, dest, hours, hz):
 
     checkpoint = dest.parent / f"{dest.stem}.checkpoint"
     settings = {**info, "image_size": image.stat().st_size, "image_time": image.stat().st_mtime_ns,
-                "bitrate": AUDIO_BITRATE, "chunk": CHUNK, "fps": FPS, "video_size": VIDEO_SIZE, "zoom": ZOOM}
+                "bitrate": AUDIO_BITRATE, "chunk": CHUNK, "fps": FPS, "video_size": VIDEO_SIZE, "zoom": ZOOM, "motes": MOTES}
     saved = checkpoint / "settings.json"
     if checkpoint.exists() and (not saved.exists() or json.loads(saved.read_text()) != settings):
         print("  the song, image or settings changed, so this video starts over")
@@ -279,17 +369,7 @@ def render(song, image, dest, hours, hz):
     video = checkpoint / "video.mp4"
     if not video.exists():
         part = checkpoint / "video.part.mp4"
-        frames = FPS * VIDEO_CHUNK
-        w, h = VIDEO_SIZE.split(":")
-        # Cosine zoom over exactly one chunk, so repeated chunks join without a jump.
-        # Zoompan works on a 2x canvas: its whole-pixel steps become half-pixels, no visible jitter.
-        ffmpeg("-i", str(image), "-vf",
-               f"scale={2 * int(w)}:{2 * int(h)}:force_original_aspect_ratio=increase:flags=lanczos,"
-               f"crop={2 * int(w)}:{2 * int(h)},"
-               f"zoompan=z='1+{ZOOM / 2}*(1-cos(2*PI*on/{frames}))':d={frames}:fps={FPS}:s={w}x{h}"
-               ":x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2',format=yuv420p",
-               "-frames:v", str(frames), "-c:v", "libx264", "-preset", "medium", "-crf", "21",
-               "-g", str(FPS * 2), str(part))
+        picture(image, part)
         os.replace(part, video)
 
     pieces = [checkpoint / f"{i:06}.aac" for i in range(math.ceil(total / (CHUNK * AAC_FRAME)))]
@@ -306,7 +386,7 @@ def render(song, image, dest, hours, hz):
     with open(audio, "wb") as joined:
         for piece in pieces:
             joined.write(piece.read_bytes())
-    repeats = math.ceil(total / RATE / VIDEO_CHUNK) + 1
+    repeats = math.ceil(total / RATE / duration(video)) + 1
     # Relative names: the list file stays valid whatever characters the path has.
     (checkpoint / "list.txt").write_text("file 'video.mp4'\n" * repeats)
     part = checkpoint / "final.mp4"
@@ -321,12 +401,13 @@ def render(song, image, dest, hours, hz):
 def main():
     preview = "--preview" in sys.argv[1:]
     check = "--check" in sys.argv[1:]
+    only = [word.lower() for word in sys.argv[1:] if not word.startswith("--")]
     for folder in (MUSIC, IMAGES, OUTPUT, PREVIEW, CHECK):
         folder.mkdir(exist_ok=True)
-    images = {p.stem: p for p in IMAGES.iterdir() if p.suffix.lower() in IMAGE_EXTS}
+    images = artwork()
     failed = 0
     for song in sorted(MUSIC.iterdir()):
-        if song.suffix.lower() not in AUDIO_EXTS:
+        if song.suffix.lower() not in AUDIO_EXTS or only and not any(word in song.stem.lower() for word in only):
             continue
         spec = parse(song.stem)
         dest = PREVIEW / f"{song.stem}.wav" if preview else (CHECK if check else OUTPUT) / f"{song.stem}.mp4"

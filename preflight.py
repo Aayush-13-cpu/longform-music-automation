@@ -20,7 +20,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from render import AUDIO_EXTS, IMAGE_EXTS, IMAGES, MUSIC, OUTPUT, RATE, CHECK, features, parse, read_audio, save
+from compose import catalogue, youtube_title
+from render import AUDIO_EXTS, MUSIC, OUTPUT, RATE, CHECK, artwork, features, parse, read_audio, save, still
 
 UPLOAD = OUTPUT / "upload"
 SHORTS = OUTPUT / "shorts"
@@ -141,13 +142,25 @@ def new_sheet(stem, hours, hz, shorts):
     title = f"{name} · {hz:g} Hz {benefit} | {hours:g} Hours"
     description = (f"{hours:g} hours of calm {hz:g} Hz music for sleep, meditation and deep rest.\n\n"
                    f"{name} pairs an original, slowly unfolding composition with a soft {hz:g} Hz tone that "
-                   f"runs underneath the whole {hours:g} hours, so you can press play and let it carry you.\n\n"
+                   f"slowly rises and fades for the whole {hours:g} hours, so you can press play and let it carry you.\n\n"
                    "Good for:\n• Falling asleep and staying asleep\n• Meditation and breathwork\n"
                    "• Reading, studying or quiet focus\n\nListen at a low, comfortable volume.\n\n"
                    "Music: original composition made with Suno (paid plan, commercial license) and arranged for "
                    "this video.\nArtwork: AI-generated for this channel.\n"
                    "This music is for relaxation. It is not a medical treatment.\n\n"
                    f"#{hz:g}hz #sleepmusic #meditationmusic")
+    checklist = CHECKLIST
+    song = catalogue().get(stem)
+    if song:  # composed here by compose.py, so say what it really is
+        title = youtube_title(song)
+        listen = "\n".join(f"• {line[0].upper()}{line[1:]}" for line in song["best_for"])
+        description = (f"{song['story']}\n\n{hours:g} hours in {hz:g} Hz tuning, where the {hz:g} Hz note itself is rung on a crystal bowl "
+                       f"and gently rises and fades underneath.\n\nGood for:\n{listen}\n\nListen at a low, comfortable volume.\n\n"
+                       "Music: original composition made for this channel with AI-assisted composing software. Every sound is "
+                       "synthesised: no samples, no loops, no recordings.\n"
+                       "This music is for relaxation. It is not a medical treatment.\n\n"
+                       f"#{hz:g}hz #ambientmusic #meditationmusic")
+        checklist = [item for item in CHECKLIST if "Suno" not in item]
     tags = ", ".join([f"{hz:g}hz", f"{hz:g} hz music", f"{hz:g}hz sleep music", "sleep music",
                       f"{hours:g} hour sleep music", "meditation music", "relaxing music", "deep sleep music",
                       "calm music", "ambient music", "solfeggio frequency", name.lower()])
@@ -160,7 +173,7 @@ def new_sheet(stem, hours, hz, shorts):
         parts.append(f"### {s['file']}\nFile: output/shorts/{stem}/{s['file']}  \nTitle: {s['title']}\n\n"
                      f"{s['description']}\n")
     parts.append("## Before you publish (change [ ] to [x])\n" +
-                 "\n".join(f"- [ ] {item.format(stem=stem)}" for item in CHECKLIST) + "\n")
+                 "\n".join(f"- [ ] {item.format(stem=stem)}" for item in checklist) + "\n")
     parts.append("Note: never re-upload the same song with a new picture, or the same picture with a new "
                  "song title. YouTube counts that as repetitive content and it can demonetize the whole channel.\n")
     return "\n".join(parts)
@@ -219,7 +232,7 @@ def check(stem, hours, hz, sheet, cache, others):
     add(0 < len(title) <= 100, "FAIL", f"title {len(title)} characters", f"title is {len(title)} characters (1 to 100)")
     add(len(title) <= 70, "WARN", "title fits without being cut off", "title over 70 characters gets cut off in search")
     raw = stem.split("-", 2)[2].replace("_", " ").replace("-", " ")
-    add(raw.lower() not in title.lower(), "WARN", "title has a real name",
+    add(stem in catalogue() or raw.lower() not in title.lower(), "WARN", "title has a real name",
         f"title still uses the file name \"{raw}\": put the song's real name in the sheet")
     add(len(description) <= 5000, "FAIL", "description length ok", "description over 5000 characters")
     add(re.search(r"\bsuno\b|\bAI\b", description, re.I), "WARN", "AI music is disclosed in the description",
@@ -238,7 +251,7 @@ def main():
     UPLOAD.mkdir(parents=True, exist_ok=True)
     cache = json.loads(SCAN.read_text()) if SCAN.exists() else {}
     songs = {p.stem: p for p in sorted(MUSIC.iterdir()) if p.suffix.lower() in AUDIO_EXTS and parse(p.stem)}
-    images = {p.stem: p for p in IMAGES.iterdir() if p.suffix.lower() in IMAGE_EXTS}
+    images = {stem: still(p) for stem, p in artwork().items()}
 
     sheets, others = {}, {}
     for stem in songs:
