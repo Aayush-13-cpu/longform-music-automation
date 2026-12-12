@@ -32,7 +32,7 @@ TUNE_HZ = 528.0     # the music's main note is moved so this is its root or fift
 LOUDNESS = -18.0    # LUFS
 SOFT_ABOVE = 5000   # Hz, highs roll off from here
 REVERB = 5.0        # seconds to fade by 60 dB
-REVERB_MIX = 0.35
+REVERB_MIX = 0.25
 
 # What counts as soothing: (worst acceptable value, penalty per unit beyond it)
 LIMITS = {"attack": (4.0, 1.0),    # dB jump within 60 ms at the sharpest 1% of moments
@@ -153,10 +153,10 @@ def master(mono, rate, seconds):
     mono = signal.sosfilt(signal.butter(2, 35, "high", fs=rate_out, output="sos"), mono)
     mono = signal.sosfilt(signal.butter(2, SOFT_ABOVE, "low", fs=rate_out, output="sos"), mono)
 
-    # Slow levelling: pull each moment halfway to the typical volume, over about 4 s.
+    # Slow levelling, 3 dB at most: pull each moment halfway to the typical volume, over about 4 s.
     window = signal.windows.hann(4 * rate_out)
     level = np.sqrt(signal.fftconvolve(mono ** 2, window / window.sum(), "same").clip(1e-10))
-    mono = mono * np.clip(np.median(level) / level, 0.25, 4) ** 0.5
+    mono = mono * np.clip(np.median(level) / level, 0.5, 2) ** 0.5
 
     # Reverb: fading noise, different in each ear, which also turns mono into stereo.
     t = np.arange(int(REVERB * rate_out)) / rate_out
@@ -178,10 +178,11 @@ def main():
     seed = int(sys.argv[4]) if len(sys.argv) > 4 else 0
     # Tuning can speed the music up by as much as 22%, so make spare.
     raw, rate = generate(prompt, seconds * 1.24, seed)
-    audio, ratio = master(raw, rate, seconds)
-    values = measure(audio.mean(1), render.RATE)
     dest = render.ROOT / "generated" / f"{name}.wav"
     dest.parent.mkdir(exist_ok=True)
+    wavfile.write(dest.with_suffix(".raw.wav"), rate, raw)  # to redo master() without generating again
+    audio, ratio = master(raw, rate, seconds)
+    values = measure(audio.mean(1), render.RATE)
     wavfile.write(dest, render.RATE, (audio * 32767).astype(np.int16))
     report = {"name": name, "prompt": prompt, "seed": seed, "speed": round(ratio, 4), "penalty": round(penalty(values), 3),
               **{k: round(v, 3) for k, v in values.items()}, "raw_penalty": round(penalty(measure(raw, rate)), 3)}
